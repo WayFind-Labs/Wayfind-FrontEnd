@@ -49,3 +49,5 @@ The chat supports `request_confirmation` and sends `confirm_found_report`
 through the structured form response before the agent may record a report.
 Form errors propagate to the card for retry. Older cards are disabled and only
 the successfully submitted turn is marked complete.
+Deferred landing actions are disabled. The privacy notice describes AI
+processing and the sole-admin report lifecycle.

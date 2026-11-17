@@ -276,7 +276,7 @@ export function ChatInterface({ seedMessage, scenario, onBack }: ChatInterfacePr
           </div>
         )}
         <MessageInput onSend={handleSend} disabled={isProcessing} />
-        <p className="agent-privacy"><span aria-hidden="true">&#9679;</span> Your message is sent securely to the Wayfind support service.</p>
+        <p className="agent-privacy">Your messages are processed by Wayfind and its configured AI provider. A report is stored only after you confirm it. Share only details needed to help the child.</p>
       </div>
     </section>
   );

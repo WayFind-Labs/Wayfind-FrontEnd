@@ -3,11 +3,11 @@ import type { Metadata } from "next";
 export const metadata: Metadata = { title: "FAQ" };
 
 const questions = [
-  ["What can I ask Wayfind?", "You can tell Wayfind that you found a child, are looking for a missing child, or need to find an authorized child-intake shelter. Start in your own words and the service will guide the next step."],
+  ["What can I ask Wayfind?", "This MVP helps you record details when you find an unaccompanied child and gives immediate safety guidance. Missing-child search and child registration are not available yet."],
   ["What is a Wayfind shelter?", "A Wayfind shelter is an authorized child-care or child-intake location where a child can be safely brought or information can be submitted to trained staff. Wayfind is not a general housing or local-assistance directory."],
   ["Can Wayfind confirm a match?", "No. Public users will not receive an unverified identity match. Any potential match must be reviewed through the appropriate child-protection process."],
   ["What should I do in an emergency?", "Contact local emergency services or a trusted child-protection authority immediately. Wayfind does not replace emergency response."],
-  ["How is my message handled?", "Your prompt is sent to the Wayfind support service. The backend determines the appropriate workflow and applies its safety and privacy controls."],
+  ["How is my message handled?", "Your message is processed by Wayfind and its configured AI provider. A report is stored only after you review and confirm it. The MVP administrator is the sole report reviewer."],
 ];
 
 export default function FaqPage() {

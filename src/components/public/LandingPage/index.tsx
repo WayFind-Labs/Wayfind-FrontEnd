@@ -223,24 +223,6 @@ export function LandingPage({ onSelectScenario }: LandingPageProps) {
     };
   }, []);
 
-  function handleRegister() {
-    onSelectScenario(
-      "register",
-      "I want to register my child on Wayfind as a proactive safety measure."
-    );
-  }
-
-  function handleSearchTap() {
-    if (registeredChildren.length > 0) {
-      setDrawerOpen(true);
-    } else {
-      onSelectScenario(
-        "search",
-        "I am looking for my lost child and need help searching."
-      );
-    }
-  }
-
   function handleSelectChild(child: RegisteredChild) {
     setDrawerOpen(false);
     onSelectScenario(
@@ -320,7 +302,7 @@ export function LandingPage({ onSelectScenario }: LandingPageProps) {
         <button
           type="button"
           className={`${styles.scenarioCard} ${styles.cardSearch}`}
-          onClick={handleSearchTap}
+          disabled
           id="card-search-child"
           aria-describedby="desc-search"
         >
@@ -330,12 +312,12 @@ export function LandingPage({ onSelectScenario }: LandingPageProps) {
           <div className={styles.cardBody}>
             <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "4px" }}>
               <span className="badge badge-secondary" style={{ fontSize: "11px", padding: "2px 8px" }}>
-                Pitch Roadmap
+                Coming later
               </span>
             </div>
             <h2 className={styles.cardTitle}>I am looking for my lost child</h2>
             <p id="desc-search" className={styles.cardDesc}>
-              Search shelter records with temporal time-windowing and match against incoming found reports.
+              Searching for a missing child is not available in this MVP.
             </p>
           </div>
           <span className={styles.cardChevron}>
@@ -347,7 +329,7 @@ export function LandingPage({ onSelectScenario }: LandingPageProps) {
         <button
           type="button"
           className={`${styles.scenarioCard} ${styles.cardRegister}`}
-          onClick={handleRegister}
+          disabled
           id="card-register-child"
           aria-describedby="desc-register"
         >
@@ -357,12 +339,12 @@ export function LandingPage({ onSelectScenario }: LandingPageProps) {
           <div className={styles.cardBody}>
             <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "4px" }}>
               <span className="badge badge-secondary" style={{ fontSize: "11px", padding: "2px 8px" }}>
-                Pitch Roadmap
+                Coming later
               </span>
             </div>
             <h2 className={styles.cardTitle}>Register child on Wayfind (Proactive)</h2>
             <p id="desc-register" className={styles.cardDesc}>
-              Create an encrypted baseline profile (physical data &amp; emergency contacts) for 1-click SOS broadcast.
+              Proactive child registration is not available in this MVP.
             </p>
           </div>
           <span className={styles.cardChevron}>
@@ -374,7 +356,7 @@ export function LandingPage({ onSelectScenario }: LandingPageProps) {
       {/* Trust note */}
       <footer className={styles.trustNote} aria-label="Privacy notice">
         <span aria-hidden="true">●</span>
-        All information is encrypted and only shared with verified shelters and authorities.
+        Wayfind records a found-child report after your confirmation. Contact local authorities directly when help is urgent.
       </footer>
 
       {/* Registered children drawer */}

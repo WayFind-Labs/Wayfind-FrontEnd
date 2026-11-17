@@ -119,3 +119,6 @@ The chat renders the agent's `request_confirmation` event as an explicit
 the agent returns `submission_complete`.
 Form cards remain editable after HTTP or agent errors; only the latest form
 can be submitted, and the card is marked complete after a successful response.
+The landing page disables missing-child search and proactive registration for
+this focused MVP. Chat and privacy copy state AI processing, sole-admin review
+and retention without claiming automatic authority notification or encryption.
