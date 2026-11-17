@@ -216,7 +216,7 @@ export function ChatInterface({ seedMessage, scenario, onBack }: ChatInterfacePr
       {scenario === "found" && (
         <aside className="found-child-safety" aria-label="Immediate safety guidance">
           <strong>If the child is in immediate danger</strong>
-          <p>Call police <a href="tel:15">15</a> or Rescue <a href="tel:1122">1122</a>. Stay in a visible public place, do not take the child home or in a vehicle, and do not post their photo or location online.</p>
+          <p>Call your local emergency service now. In Punjab, police is <a href="tel:15">15</a> and Rescue is <a href="tel:1122">1122</a>; child-protection helpline <a href="tel:1121">1121</a> may apply by region. Tell us your province/city so we can avoid guessing local contacts. Stay in a visible public place, do not take the child home or in a vehicle, and do not post their photo or location online.</p>
         </aside>
       )}
 
