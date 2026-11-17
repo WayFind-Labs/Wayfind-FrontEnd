@@ -19,6 +19,7 @@ export interface ConversationTurn {
   caseReference?: string;
   confidenceTier?: string;
   reviewPending?: boolean;
+  recordedReport?: boolean;
   formDataSubmitted?: boolean;
 }
 

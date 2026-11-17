@@ -1163,6 +1163,19 @@ button, input, select, textarea {
   padding: var(--sp-2) 0;
   border-bottom: 1px solid var(--border);
 }
+
+.found-child-safety {
+  margin: 1rem 0;
+  padding: 0.85rem 1rem;
+  border-left: 3px solid var(--color-teal, #159a9c);
+  background: color-mix(in srgb, var(--color-teal, #159a9c) 10%, transparent);
+  border-radius: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.found-child-safety p { margin: 0.35rem 0 0; }
+.found-child-safety a { font-weight: 700; text-decoration: underline; }
+.inline-recorded-case-card { margin-top: 0.75rem; }
 .agent-back-btn {
   display: inline-flex;
   align-items: center;

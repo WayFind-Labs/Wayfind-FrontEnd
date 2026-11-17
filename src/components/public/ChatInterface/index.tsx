@@ -88,14 +88,17 @@ export function ChatInterface({ seedMessage, scenario, onBack }: ChatInterfacePr
           confidenceTier: evt.confidence_tier,
           reviewPending: true,
         });
-      } else if (evt.type === "submission_complete" && !events.some((e) => e.type === "assistant_message")) {
+      } else if (evt.type === "submission_complete") {
+        const reference = evt.record_id || evt.case_reference;
+        if (!reference) continue;
         newTurns.push({
           id: uniqueId,
           role: "agent",
-          content: `Report successfully recorded. Case Reference: ${evt.record_id || evt.case_reference}`,
+          content: "Your found-child report has been recorded. Keep this reference for follow-up.",
           status: "completed",
           timestamp,
-          caseReference: evt.record_id || evt.case_reference,
+          caseReference: reference,
+          recordedReport: true,
         });
       } else if (evt.type === "error" && (evt.message || evt.content)) {
         newTurns.push({
@@ -216,6 +219,13 @@ export function ChatInterface({ seedMessage, scenario, onBack }: ChatInterfacePr
           <h1 id="agent-title" className="agent-title">What do you need help with?</h1>
           <p className="agent-description">Tell me what happened, who you are looking for, or where you need to safely bring a child. I will work out the right next step.</p>
         </div>
+      )}
+
+      {scenario === "found" && (
+        <aside className="found-child-safety" aria-label="Immediate safety guidance">
+          <strong>If the child is in immediate danger</strong>
+          <p>Call police <a href="tel:15">15</a> or Rescue <a href="tel:1122">1122</a>. Stay in a visible public place, do not take the child home or in a vehicle, and do not post their photo or location online.</p>
+        </aside>
       )}
 
       <div className="agent-conversation">

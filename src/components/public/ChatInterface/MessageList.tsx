@@ -5,6 +5,7 @@ import type { ConversationTurn } from "@/types/public";
 import { InlineFormCard } from "./InlineFormCard";
 import { InlineImageUploadCard } from "./InlineImageUploadCard";
 import { InlineCaseReviewCard } from "./InlineCaseReviewCard";
+import { InlineRecordedCaseCard } from "./InlineRecordedCaseCard";
 
 interface MessageListProps {
   messages: ConversationTurn[];
@@ -53,6 +54,9 @@ export function MessageList({
                 caseReference={message.caseReference}
                 confidenceTier={message.confidenceTier}
               />
+            )}
+            {message.recordedReport && message.caseReference && (
+              <InlineRecordedCaseCard caseReference={message.caseReference} />
             )}
 
             {message.status === "processing" && <span className="message-status">Thinking...</span>}
