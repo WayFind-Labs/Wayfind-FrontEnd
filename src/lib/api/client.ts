@@ -129,27 +129,10 @@ export async function sendUserMessage(
 
   if (!response.ok) {
     if (response.status === 403 || response.status === 401) {
-      // Session expired, clear and retry once
+      // Do not replay a user turn into a fresh session: that can duplicate a
+      // submission or apply a form answer to an unrelated draft.
       clearSession();
-      const freshSession = await getOrCreateSession();
-      const retryResponse = await fetch(
-        `${baseUrl}/api/sessions/${freshSession.sessionId}/messages`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${freshSession.token}`,
-          },
-          body: JSON.stringify({
-            content,
-            media_id: mediaId || null,
-          }),
-        }
-      );
-      if (!retryResponse.ok) {
-        throw new Error("Unable to connect with the assistant. Please try again.");
-      }
-      return (await retryResponse.json()) as AgentEvent[];
+      throw new Error("Your session expired. Start a new conversation and resend this message.");
     }
     throw new Error("Unable to connect with the assistant. Please try again.");
   }
@@ -212,24 +195,7 @@ export async function sendFormResponse(
   if (!response.ok) {
     if (response.status === 403 || response.status === 401) {
       clearSession();
-      const freshSession = await getOrCreateSession();
-      const retryResponse = await fetch(
-        `${baseUrl}/api/sessions/${freshSession.sessionId}/messages`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${freshSession.token}`,
-          },
-          body: JSON.stringify({
-            form_data: formData,
-          }),
-        }
-      );
-      if (!retryResponse.ok) {
-        throw new Error("Unable to submit form details. Please try again.");
-      }
-      return (await retryResponse.json()) as AgentEvent[];
+      throw new Error("Your session expired. Start a new conversation before resending these details.");
     }
     throw new Error("Unable to submit form details. Please try again.");
   }
