@@ -108,6 +108,7 @@ export function ChatInterface({ seedMessage, scenario, onBack }: ChatInterfacePr
           timestamp,
           caseReference: reference,
           recordedReport: true,
+          submittedAt: evt.submitted_at,
         });
       } else if (evt.type === "error" && (evt.message || evt.content)) {
         newTurns.push({

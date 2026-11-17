@@ -83,3 +83,4 @@ separate from narration and appears only after the backend returns a record.
 The latest form remains editable on failure and stale form cards are disabled.
 The landing page labels search and registration unavailable and the privacy
 notice describes the current report data path.
+The receipt distinguishes a Wayfind reference from an official case number.

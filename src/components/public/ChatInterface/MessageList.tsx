@@ -62,7 +62,7 @@ export function MessageList({
               />
             )}
             {message.recordedReport && message.caseReference && (
-              <InlineRecordedCaseCard caseReference={message.caseReference} />
+              <InlineRecordedCaseCard caseReference={message.caseReference} submittedAt={message.submittedAt} />
             )}
             {message.requiresConfirmation && onConfirm && (
               <button type="button" className="btn btn-primary btn-sm" disabled={isProcessing} onClick={() => void onConfirm()}>

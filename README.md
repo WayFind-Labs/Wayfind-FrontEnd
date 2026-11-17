@@ -122,3 +122,5 @@ can be submitted, and the card is marked complete after a successful response.
 The landing page disables missing-child search and proactive registration for
 this focused MVP. Chat and privacy copy state AI processing, sole-admin review
 and retention without claiming automatic authority notification or encryption.
+The report receipt shows the committed timestamp, Wayfind reference, copy
+feedback/fallback and direct-authority guidance.
