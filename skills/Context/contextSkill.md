@@ -85,3 +85,4 @@ The landing page labels search and registration unavailable and the privacy
 notice describes the current report data path.
 The receipt distinguishes a Wayfind reference from an official case number.
 `submission_complete` carries a version for the intake contract.
+Starting a new report after a receipt clears the old session before intake.

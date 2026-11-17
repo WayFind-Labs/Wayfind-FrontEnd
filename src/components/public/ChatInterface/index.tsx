@@ -220,6 +220,11 @@ export function ChatInterface({ seedMessage, scenario, onBack }: ChatInterfacePr
               {scenarioMeta.label}
             </span>
           )}
+          {onBack && messages.some((message) => message.recordedReport) && (
+            <button type="button" className="agent-back-btn" onClick={onBack}>
+              Start a new report
+            </button>
+          )}
         </div>
       )}
 

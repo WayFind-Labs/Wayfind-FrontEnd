@@ -53,3 +53,4 @@ Deferred landing actions are disabled. The privacy notice describes AI
 processing and the sole-admin report lifecycle.
 The receipt includes the backend timestamp and a manual-copy fallback.
 The event contract includes `schema_version` for versioned receipts.
+The receipt view offers a new-report action that resets the browser session.
