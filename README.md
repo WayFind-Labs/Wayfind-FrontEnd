@@ -112,3 +112,8 @@ npm run type-check
 # Production build
 npm run build
 ```
+# Found-child report confirmation
+
+The chat renders the agent's `request_confirmation` event as an explicit
+“Confirm and record report” action. A submission receipt is shown only after
+the agent returns `submission_complete`.

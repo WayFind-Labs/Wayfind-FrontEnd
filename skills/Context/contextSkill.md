@@ -76,3 +76,7 @@ Wayfind provides a fast, accessible, trauma-informed interface for child safety,
 2. **Context Synchronization:**
    - If work adds to or modifies the project scope, architecture, routes, or workflows, update `skills/Context/SKILL.md`, `skills/Context/contextSkill.md`, and `README.md` immediately.
 
+# Found-child confirmation
+
+The report review event renders a confirmation action. The receipt event is
+separate from narration and appears only after the backend returns a record.

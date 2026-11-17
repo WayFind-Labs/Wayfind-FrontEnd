@@ -88,6 +88,15 @@ export function ChatInterface({ seedMessage, scenario, onBack }: ChatInterfacePr
           confidenceTier: evt.confidence_tier,
           reviewPending: true,
         });
+      } else if (evt.type === "request_confirmation") {
+        newTurns.push({
+          id: uniqueId,
+          role: "agent",
+          content: evt.content || "Review the report and confirm when ready.",
+          status: "completed",
+          timestamp,
+          requiresConfirmation: true,
+        });
       } else if (evt.type === "submission_complete") {
         const reference = evt.record_id || evt.case_reference;
         if (!reference) continue;
@@ -150,6 +159,9 @@ export function ChatInterface({ seedMessage, scenario, onBack }: ChatInterfacePr
       const events: AgentEvent[] = await sendFormResponse(formData);
       if (!events || events.length === 0) throw new Error("The assistant returned an empty response.");
       processEvents(events);
+      if (formData.confirm_found_report === true && events.some((event) => event.type === "submission_complete")) {
+        setMessages((current) => current.map((turn) => ({ ...turn, requiresConfirmation: false })));
+      }
     } catch (requestError) {
       setError(
         requestError instanceof Error
@@ -226,6 +238,8 @@ export function ChatInterface({ seedMessage, scenario, onBack }: ChatInterfacePr
             messages={messages}
             onFormSubmit={handleFormSubmit}
             onImageUpload={handleImageUpload}
+            onConfirm={() => handleFormSubmit({ confirm_found_report: true })}
+            isProcessing={isProcessing}
           />
         ) : (
           <div className="agent-empty-space" aria-hidden="true" />

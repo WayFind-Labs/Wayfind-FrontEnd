@@ -20,6 +20,7 @@ export interface ConversationTurn {
   confidenceTier?: string;
   reviewPending?: boolean;
   recordedReport?: boolean;
+  requiresConfirmation?: boolean;
   formDataSubmitted?: boolean;
 }
 

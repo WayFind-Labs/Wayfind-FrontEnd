@@ -15,6 +15,7 @@ export interface AgentEvent {
     | "search_results"
     | "review_pending"
     | "submission_complete"
+    | "request_confirmation"
     | "error";
   content?: string;
   fields?: string[];

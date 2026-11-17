@@ -43,3 +43,7 @@ Wayfind is a mission-critical web application for child pre-registration, missin
    - Write descriptive, understandable commit messages (Conventional Commits format) explaining what was done.
 2. **Context Synchronization:**
    - Whenever changes are made to workflows, UI components, routes, or features, update the project context files (`skills/Context/SKILL.md`, `skills/Context/contextSkill.md`, `README.md`) immediately so context stays completely synchronized.
+# Found-child confirmation
+
+The chat supports `request_confirmation` and sends `confirm_found_report`
+through the structured form response before the agent may record a report.
