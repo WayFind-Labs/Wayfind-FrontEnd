@@ -47,3 +47,5 @@ Wayfind is a mission-critical web application for child pre-registration, missin
 
 The chat supports `request_confirmation` and sends `confirm_found_report`
 through the structured form response before the agent may record a report.
+Form errors propagate to the card for retry. Older cards are disabled and only
+the successfully submitted turn is marked complete.

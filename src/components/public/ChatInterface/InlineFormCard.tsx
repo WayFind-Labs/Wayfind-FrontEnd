@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 
 interface InlineFormCardProps {
   fields: string[];
   submitted?: boolean;
+  disabled?: boolean;
   onSubmit: (formData: Record<string, unknown>) => Promise<void>;
 }
 
@@ -77,7 +78,8 @@ const FIELD_LABELS: Record<string, { label: string; placeholder: string; type: "
   },
 };
 
-export function InlineFormCard({ fields, submitted, onSubmit }: InlineFormCardProps) {
+export function InlineFormCard({ fields, submitted, disabled, onSubmit }: InlineFormCardProps) {
+  const formId = useId();
   const [formValues, setFormValues] = useState<Record<string, string>>({});
   const [unknownFlags, setUnknownFlags] = useState<Record<string, boolean>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -127,7 +129,7 @@ export function InlineFormCard({ fields, submitted, onSubmit }: InlineFormCardPr
     }
   };
 
-  if (hasSubmitted) {
+  if (submitted || hasSubmitted) {
     return (
       <div className="inline-form-card submitted">
         <div className="inline-form-success">
@@ -160,23 +162,24 @@ export function InlineFormCard({ fields, submitted, onSubmit }: InlineFormCardPr
           return (
             <div key={field} className={`inline-field-group ${isUnknown ? "is-unknown" : ""}`}>
               <div className="inline-field-top">
-                <label className="inline-field-label">{meta.label}</label>
+                <label className="inline-field-label" htmlFor={`${formId}-${field}`}>{meta.label}</label>
                 <button
                   type="button"
                   className={`unknown-toggle-btn ${isUnknown ? "active" : ""}`}
                   onClick={() => handleToggleUnknown(field)}
+                  disabled={disabled}
                 >
                   {isUnknown ? "✓ Don't know" : "Don't know"}
                 </button>
               </div>
 
               {meta.type === "radio" && meta.options ? (
-                <div className="inline-radio-group">
+                <div className="inline-radio-group" role="group" aria-label={meta.label}>
                   {meta.options.map((opt) => (
                     <button
                       type="button"
                       key={opt}
-                      disabled={isUnknown}
+                      disabled={isUnknown || disabled}
                       className={`inline-choice-btn ${val === opt.toLowerCase() ? "selected" : ""}`}
                       onClick={() => handleValueChange(field, opt.toLowerCase())}
                     >
@@ -186,9 +189,10 @@ export function InlineFormCard({ fields, submitted, onSubmit }: InlineFormCardPr
                 </div>
               ) : (
                 <input
+                  id={`${formId}-${field}`}
                   type={meta.type === "number" ? "number" : "text"}
                   placeholder={isUnknown ? "Marked as unknown" : meta.placeholder}
-                  disabled={isUnknown}
+                  disabled={isUnknown || disabled}
                   value={isUnknown ? "" : val}
                   onChange={(e) => handleValueChange(field, e.target.value)}
                   className="inline-text-input"
@@ -199,9 +203,9 @@ export function InlineFormCard({ fields, submitted, onSubmit }: InlineFormCardPr
         })}
       </div>
 
-      {errorMessage && <p className="inline-form-error">{errorMessage}</p>}
+      {errorMessage && <p className="inline-form-error" role="alert">{errorMessage}</p>}
 
-      <button type="submit" disabled={isSubmitting} className="btn btn-primary inline-submit-btn">
+      <button type="submit" disabled={isSubmitting || disabled} className="btn btn-primary inline-submit-btn">
         {isSubmitting ? "Submitting..." : "Send Details to Assistant"}
       </button>
     </form>

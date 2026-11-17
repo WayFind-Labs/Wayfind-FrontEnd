@@ -117,3 +117,5 @@ npm run build
 The chat renders the agent's `request_confirmation` event as an explicit
 “Confirm and record report” action. A submission receipt is shown only after
 the agent returns `submission_complete`.
+Form cards remain editable after HTTP or agent errors; only the latest form
+can be submitted, and the card is marked complete after a successful response.

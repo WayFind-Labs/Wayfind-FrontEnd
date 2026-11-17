@@ -9,7 +9,7 @@ import { InlineRecordedCaseCard } from "./InlineRecordedCaseCard";
 
 interface MessageListProps {
   messages: ConversationTurn[];
-  onFormSubmit?: (formData: Record<string, unknown>) => Promise<void>;
+  onFormSubmit?: (formData: Record<string, unknown>, turnId: string) => Promise<void>;
   onImageUpload?: (mediaId: string) => Promise<void>;
   onConfirm?: () => Promise<void>;
   isProcessing?: boolean;
@@ -23,6 +23,7 @@ export function MessageList({
   isProcessing,
 }: MessageListProps) {
   const listRef = useRef<HTMLDivElement>(null);
+  const activeFormId = [...messages].reverse().find((message) => message.formFields)?.id;
 
   useEffect(() => {
     listRef.current?.scrollTo({ top: listRef.current.scrollHeight, behavior: "smooth" });
@@ -43,7 +44,8 @@ export function MessageList({
               <InlineFormCard
                 fields={message.formFields}
                 submitted={message.formDataSubmitted}
-                onSubmit={onFormSubmit}
+                disabled={isProcessing || message.id !== activeFormId}
+                onSubmit={(data) => onFormSubmit(data, message.id)}
               />
             )}
 

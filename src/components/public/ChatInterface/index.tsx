@@ -151,14 +151,21 @@ export function ChatInterface({ seedMessage, scenario, onBack }: ChatInterfacePr
     }
   }
 
-  async function handleFormSubmit(formData: Record<string, unknown>) {
+  async function handleFormSubmit(formData: Record<string, unknown>, turnId?: string) {
     setIsProcessing(true);
     setError(null);
 
     try {
       const events: AgentEvent[] = await sendFormResponse(formData);
       if (!events || events.length === 0) throw new Error("The assistant returned an empty response.");
+      const failedEvent = events.find((event) => event.type === "error");
+      if (failedEvent) throw new Error(failedEvent.message || "The assistant could not save these details.");
       processEvents(events);
+      if (turnId) {
+        setMessages((current) => current.map((turn) =>
+          turn.id === turnId ? { ...turn, formDataSubmitted: true } : turn
+        ));
+      }
       if (formData.confirm_found_report === true && events.some((event) => event.type === "submission_complete")) {
         setMessages((current) => current.map((turn) => ({ ...turn, requiresConfirmation: false })));
       }
@@ -168,6 +175,7 @@ export function ChatInterface({ seedMessage, scenario, onBack }: ChatInterfacePr
           ? requestError.message
           : "Failed to send details. Please try again."
       );
+      throw requestError;
     } finally {
       setIsProcessing(false);
     }
@@ -238,7 +246,7 @@ export function ChatInterface({ seedMessage, scenario, onBack }: ChatInterfacePr
             messages={messages}
             onFormSubmit={handleFormSubmit}
             onImageUpload={handleImageUpload}
-            onConfirm={() => handleFormSubmit({ confirm_found_report: true })}
+            onConfirm={() => handleFormSubmit({ confirm_found_report: true }).catch(() => {})}
             isProcessing={isProcessing}
           />
         ) : (
