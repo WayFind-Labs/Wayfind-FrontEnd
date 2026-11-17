@@ -124,3 +124,4 @@ this focused MVP. Chat and privacy copy state AI processing, sole-admin review
 and retention without claiming automatic authority notification or encryption.
 The report receipt shows the committed timestamp, Wayfind reference, copy
 feedback/fallback and direct-authority guidance.
+The client event type accepts `schema_version` for the report receipt.
