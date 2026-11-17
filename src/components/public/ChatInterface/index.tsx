@@ -146,18 +146,10 @@ export function ChatInterface({ seedMessage, scenario, onBack }: ChatInterfacePr
     setIsProcessing(true);
     setError(null);
 
-    // Mark previous form cards as submitted
-    setMessages((current) =>
-      current.map((turn) =>
-        turn.formFields ? { ...turn, formDataSubmitted: true } : turn
-      )
-    );
-
     try {
       const events: AgentEvent[] = await sendFormResponse(formData);
-      if (events && events.length > 0) {
-        processEvents(events);
-      }
+      if (!events || events.length === 0) throw new Error("The assistant returned an empty response.");
+      processEvents(events);
     } catch (requestError) {
       setError(
         requestError instanceof Error
