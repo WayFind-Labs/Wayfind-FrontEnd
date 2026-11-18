@@ -61,3 +61,7 @@ An HTTP 410 expired-session response clears the browser token and requires an
 explicit new conversation; failed turns are never replayed automatically.
 Refresh restores the current review or committed receipt from the authenticated
 gateway snapshot route; report content is not stored in browser storage.
+Public copy states the sole administrator checks reports irregularly with no
+guaranteed response time. Report, complaint and data requests use
+`contact@wayfind.com` through the visitor's email client; no contact form is
+submitted to a third-party endpoint.

@@ -67,7 +67,7 @@ export function PublicShell({
             {isHelpOpen && <div className="help-menu" role="menu">
               <div className="help-menu-heading">Wayfind support</div>
               <Link href="/faq" className="help-menu-item" role="menuitem"><span className="help-menu-item-icon" aria-hidden="true">?</span><span><strong>FAQ</strong><small>Common questions</small></span></Link>
-              <Link href="/contact" className="help-menu-item" role="menuitem"><span className="help-menu-item-icon" aria-hidden="true">@</span><span><strong>Contact us</strong><small>Send a message</small></span></Link>
+              <Link href="/contact" className="help-menu-item" role="menuitem"><span className="help-menu-item-icon" aria-hidden="true">@</span><span><strong>Contact us</strong><small>Email the administrator</small></span></Link>
               <Link href="/privacy" className="help-menu-item" role="menuitem"><span className="help-menu-item-icon" aria-hidden="true">◌</span><span><strong>Privacy policy</strong><small>How information is handled</small></span></Link>
               <Link href="/terms" className="help-menu-item" role="menuitem"><span className="help-menu-item-icon" aria-hidden="true">§</span><span><strong>Terms</strong><small>Using Wayfind responsibly</small></span></Link>
             </div>}

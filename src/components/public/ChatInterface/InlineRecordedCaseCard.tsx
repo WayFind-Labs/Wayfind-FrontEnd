@@ -35,6 +35,7 @@ export function InlineRecordedCaseCard({ caseReference, submittedAt }: InlineRec
       <strong>{caseReference}</strong>
       {submittedAt && <p>Recorded {new Date(submittedAt).toLocaleString()}</p>}
       <p>This is a Wayfind report reference, not an official police case number. Contact local authorities directly if you have not already.</p>
+      <p>Reports are reviewed irregularly. Wayfind cannot guarantee monitoring or a response time. For a report question or data request, email <a href="mailto:contact@wayfind.com">contact@wayfind.com</a> and include this reference.</p>
       <button type="button" className="btn btn-secondary btn-sm" onClick={() => void copyReference()}>
         {copied ? "Copied" : "Copy reference"}
       </button>

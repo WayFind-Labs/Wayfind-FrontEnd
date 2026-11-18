@@ -136,3 +136,7 @@ explicit new conversation; failed turns are never replayed automatically.
 On refresh or re-entry, the client retrieves the current review or receipt
 from the authenticated gateway snapshot route. It stores only the session
 token in browser session storage, not report details or the dialogue.
+The public notice and receipt state that sole-admin review is irregular and
+has no guaranteed monitoring time. The contact page links directly to
+`contact@wayfind.com` for report/data requests; it no longer sends messages
+through the previous third-party form endpoint.

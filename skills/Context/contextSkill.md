@@ -93,3 +93,6 @@ An HTTP 410 expired-session response clears the browser token and requires an
 explicit new conversation; failed turns are never replayed automatically.
 Refresh and re-entry restore the current review or receipt from the gateway
 snapshot route instead of persisting report details in browser storage.
+The sole MVP administrator checks reports irregularly, with no guaranteed
+monitoring or response time. `contact@wayfind.com` is the public report/data
+contact; the contact page uses an email link rather than a third-party form.

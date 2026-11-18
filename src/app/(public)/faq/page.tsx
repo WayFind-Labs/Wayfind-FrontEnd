@@ -7,7 +7,7 @@ const questions = [
   ["What is a Wayfind shelter?", "A Wayfind shelter is an authorized child-care or child-intake location where a child can be safely brought or information can be submitted to trained staff. Wayfind is not a general housing or local-assistance directory."],
   ["Can Wayfind confirm a match?", "No. Public users will not receive an unverified identity match. Any potential match must be reviewed through the appropriate child-protection process."],
   ["What should I do in an emergency?", "Contact local emergency services or a trusted child-protection authority immediately. Wayfind does not replace emergency response."],
-  ["How is my message handled?", "Your message is processed by Wayfind and its configured AI provider. A report is stored only after you review and confirm it. The MVP administrator is the sole report reviewer."],
+  ["How is my message handled?", "Your message is processed by Wayfind and its configured AI provider. A report is stored only after you review and confirm it. The MVP administrator is the sole reviewer, but reports are checked irregularly with no guaranteed response time."],
 ];
 
 export default function FaqPage() {
