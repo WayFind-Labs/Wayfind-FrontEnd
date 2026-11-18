@@ -59,3 +59,5 @@ The receipt view offers a new-report action that resets the agent draft within
 the current browser session and gives the next report a distinct submission key.
 An HTTP 410 expired-session response clears the browser token and requires an
 explicit new conversation; failed turns are never replayed automatically.
+Refresh restores the current review or committed receipt from the authenticated
+gateway snapshot route; report content is not stored in browser storage.

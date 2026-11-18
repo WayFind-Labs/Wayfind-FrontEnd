@@ -39,6 +39,13 @@ export interface SessionData {
 const STORAGE_SESSION_KEY = "wayfind_session_id";
 const STORAGE_TOKEN_KEY = "wayfind_session_token";
 
+export function getCachedSession(): SessionData | null {
+  if (typeof window === "undefined") return null;
+  const sessionId = sessionStorage.getItem(STORAGE_SESSION_KEY);
+  const token = sessionStorage.getItem(STORAGE_TOKEN_KEY);
+  return sessionId && token ? { sessionId, token } : null;
+}
+
 /**
  * Get base URL for backend from environment variables.
  * Defaults to http://localhost:8001 if not set.
@@ -62,13 +69,8 @@ export function getBackendBaseUrl(): string {
  * Retrieve current active session or create a new session via backend POST /api/sessions.
  */
 export async function getOrCreateSession(): Promise<SessionData> {
-  if (typeof window !== "undefined") {
-    const cachedId = sessionStorage.getItem(STORAGE_SESSION_KEY);
-    const cachedToken = sessionStorage.getItem(STORAGE_TOKEN_KEY);
-    if (cachedId && cachedToken) {
-      return { sessionId: cachedId, token: cachedToken };
-    }
-  }
+  const cached = getCachedSession();
+  if (cached) return cached;
 
   const baseUrl = getBackendBaseUrl();
   const response = await fetch(`${baseUrl}/api/sessions`, {
@@ -94,6 +96,21 @@ export async function getOrCreateSession(): Promise<SessionData> {
   }
 
   return sessionData;
+}
+
+export async function getSessionSnapshot(): Promise<AgentEvent[] | null> {
+  const session = getCachedSession();
+  if (!session) return null;
+  const response = await fetch(
+    `${getBackendBaseUrl()}/api/sessions/${session.sessionId}/snapshot`,
+    { headers: { Authorization: `Bearer ${session.token}` } }
+  );
+  if (response.status === 401 || response.status === 403 || response.status === 410) {
+    clearSession();
+    throw new Error("Your session expired. Start a new conversation.");
+  }
+  if (!response.ok) throw new Error("Could not restore this conversation. Please try again.");
+  return (await response.json()) as AgentEvent[];
 }
 
 /**

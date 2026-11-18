@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { ConversationTurn } from "@/types/public";
-import { AgentEvent, sendUserMessage, sendFormResponse } from "@/lib/api/client";
+import { AgentEvent, getCachedSession, getSessionSnapshot, sendUserMessage, sendFormResponse } from "@/lib/api/client";
 import { MessageInput } from "./MessageInput";
 import { MessageList } from "./MessageList";
 
@@ -35,12 +35,24 @@ export function ChatInterface({ seedMessage, scenario, onBack }: ChatInterfacePr
   const [error, setError] = useState<string | null>(null);
   const seededRef = useRef(false);
 
-  // Auto-send the seed message exactly once on first mount
+  // Restore the server-owned draft or receipt before starting a new turn.
   useEffect(() => {
-    if (seedMessage && !seededRef.current) {
-      seededRef.current = true;
-      void handleSend(seedMessage);
+    if (seededRef.current) return;
+    seededRef.current = true;
+    if (!getCachedSession()) {
+      if (seedMessage) void handleSend(seedMessage);
+      return;
     }
+    setIsProcessing(true);
+    void getSessionSnapshot()
+      .then(async (events) => {
+        if (events && events.length > 0) processEvents(events);
+        else if (seedMessage) await handleSend(seedMessage);
+      })
+      .catch((restoreError) => {
+        setError(restoreError instanceof Error ? restoreError.message : "Could not restore this conversation.");
+      })
+      .finally(() => setIsProcessing(false));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 

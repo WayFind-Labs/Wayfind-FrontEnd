@@ -91,3 +91,5 @@ Starting a new report after a receipt clears the old agent draft in the current
 session before intake and uses a distinct submission key.
 An HTTP 410 expired-session response clears the browser token and requires an
 explicit new conversation; failed turns are never replayed automatically.
+Refresh and re-entry restore the current review or receipt from the gateway
+snapshot route instead of persisting report details in browser storage.

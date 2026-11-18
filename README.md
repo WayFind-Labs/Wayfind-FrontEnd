@@ -133,3 +133,6 @@ recorded draft in the current session, then shows the new draft prompt. The
 agent generates a distinct draft and submission key for the next report.
 An HTTP 410 expired-session response clears the browser token and requires an
 explicit new conversation; failed turns are never replayed automatically.
+On refresh or re-entry, the client retrieves the current review or receipt
+from the authenticated gateway snapshot route. It stores only the session
+token in browser session storage, not report details or the dialogue.
