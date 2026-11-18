@@ -96,6 +96,7 @@ export function ChatInterface({ seedMessage, scenario, onBack }: ChatInterfacePr
           status: "completed",
           timestamp,
           requiresConfirmation: true,
+          draftId: evt.draft_id,
         });
       } else if (evt.type === "submission_complete") {
         const reference = evt.record_id || evt.case_reference;
@@ -169,6 +170,9 @@ export function ChatInterface({ seedMessage, scenario, onBack }: ChatInterfacePr
       }
       if (formData.confirm_found_report === true && events.some((event) => event.type === "submission_complete")) {
         setMessages((current) => current.map((turn) => ({ ...turn, requiresConfirmation: false })));
+      }
+      if (formData.cancel_found_report === true) {
+        setMessages((current) => current.map((turn) => ({ ...turn, requiresConfirmation: false, formFields: undefined })));
       }
     } catch (requestError) {
       setError(
@@ -252,7 +256,8 @@ export function ChatInterface({ seedMessage, scenario, onBack }: ChatInterfacePr
             messages={messages}
             onFormSubmit={handleFormSubmit}
             onImageUpload={handleImageUpload}
-            onConfirm={() => handleFormSubmit({ confirm_found_report: true }).catch(() => {})}
+            onConfirm={(draftId) => handleFormSubmit({ confirm_found_report: true, draft_id: draftId }).catch(() => {})}
+            onCancel={(draftId) => handleFormSubmit({ cancel_found_report: true, draft_id: draftId }).catch(() => {})}
             isProcessing={isProcessing}
           />
         ) : (

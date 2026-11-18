@@ -11,7 +11,8 @@ interface MessageListProps {
   messages: ConversationTurn[];
   onFormSubmit?: (formData: Record<string, unknown>, turnId: string) => Promise<void>;
   onImageUpload?: (mediaId: string) => Promise<void>;
-  onConfirm?: () => Promise<void>;
+  onConfirm?: (draftId: string) => Promise<void>;
+  onCancel?: (draftId: string) => Promise<void>;
   isProcessing?: boolean;
 }
 
@@ -20,10 +21,12 @@ export function MessageList({
   onFormSubmit,
   onImageUpload,
   onConfirm,
+  onCancel,
   isProcessing,
 }: MessageListProps) {
   const listRef = useRef<HTMLDivElement>(null);
   const activeFormId = [...messages].reverse().find((message) => message.formFields)?.id;
+  const activeConfirmationId = [...messages].reverse().find((message) => message.requiresConfirmation)?.id;
 
   useEffect(() => {
     listRef.current?.scrollTo({ top: listRef.current.scrollHeight, behavior: "smooth" });
@@ -64,10 +67,15 @@ export function MessageList({
             {message.recordedReport && message.caseReference && (
               <InlineRecordedCaseCard caseReference={message.caseReference} submittedAt={message.submittedAt} />
             )}
-            {message.requiresConfirmation && onConfirm && (
-              <button type="button" className="btn btn-primary btn-sm" disabled={isProcessing} onClick={() => void onConfirm()}>
-                Confirm and record report
-              </button>
+            {message.requiresConfirmation && message.draftId && onConfirm && (
+              <div className="msg-agent-actions">
+                <button type="button" className="btn btn-primary btn-sm" disabled={isProcessing || message.id !== activeConfirmationId} onClick={() => void onConfirm(message.draftId!)}>
+                  Confirm and record report
+                </button>
+                {onCancel && <button type="button" className="btn btn-secondary btn-sm" disabled={isProcessing || message.id !== activeConfirmationId} onClick={() => void onCancel(message.draftId!)}>
+                  Cancel draft
+                </button>}
+              </div>
             )}
 
             {message.status === "processing" && <span className="message-status">Thinking...</span>}

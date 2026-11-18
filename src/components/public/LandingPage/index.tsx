@@ -1,8 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import styles from "./LandingPage.module.css";
-import { fetchRegisteredChildren } from "@/lib/api/client";
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
@@ -199,29 +198,7 @@ function ChildDrawer({ registeredChildren, onSelectChild, onAddNew, onClose }: C
 
 export function LandingPage({ onSelectScenario }: LandingPageProps) {
   const [drawerOpen, setDrawerOpen] = useState(false);
-  const [registeredChildren, setRegisteredChildren] = useState<RegisteredChild[]>(DEFAULT_REGISTERED_CHILDREN);
-
-  useEffect(() => {
-    let active = true;
-    fetchRegisteredChildren()
-      .then((data) => {
-        if (active && data && data.length > 0) {
-          setRegisteredChildren(
-            data.map((c) => ({
-              id: c.id,
-              name: c.name,
-              age: c.age || 6,
-            }))
-          );
-        }
-      })
-      .catch(() => {
-        // Keep default demo data
-      });
-    return () => {
-      active = false;
-    };
-  }, []);
+  const registeredChildren = DEFAULT_REGISTERED_CHILDREN;
 
   function handleSelectChild(child: RegisteredChild) {
     setDrawerOpen(false);

@@ -24,6 +24,7 @@ export interface AgentEvent {
   record_id?: string;
   submitted_at?: string;
   schema_version?: string;
+  draft_id?: string;
   case_reference?: string;
   confidence_tier?: string;
   evidence?: Record<string, unknown>;

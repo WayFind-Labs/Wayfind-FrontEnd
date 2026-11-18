@@ -117,6 +117,9 @@ npm run build
 The chat renders the agent's `request_confirmation` event as an explicit
 “Confirm and record report” action. A submission receipt is shown only after
 the agent returns `submission_complete`.
+The review event carries an opaque draft ID. Confirm and Cancel send that ID;
+older confirmation buttons are disabled, and a canceled unrecorded draft is
+cleared from the view. A stale confirmation never records a report.
 Form cards remain editable after HTTP or agent errors; only the latest form
 can be submitted, and the card is marked complete after a successful response.
 The landing page disables missing-child search and proactive registration for

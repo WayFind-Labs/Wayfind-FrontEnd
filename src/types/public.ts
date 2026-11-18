@@ -22,6 +22,7 @@ export interface ConversationTurn {
   recordedReport?: boolean;
   submittedAt?: string;
   requiresConfirmation?: boolean;
+  draftId?: string;
   formDataSubmitted?: boolean;
 }
 

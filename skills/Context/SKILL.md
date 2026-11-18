@@ -47,6 +47,8 @@ Wayfind is a mission-critical web application for child pre-registration, missin
 
 The chat supports `request_confirmation` and sends `confirm_found_report`
 through the structured form response before the agent may record a report.
+The review event's draft ID is sent with confirmation or cancellation. Older
+review buttons are disabled and a canceled unrecorded draft leaves no receipt.
 Form errors propagate to the card for retry. Older cards are disabled and only
 the successfully submitted turn is marked complete.
 Deferred landing actions are disabled. The privacy notice describes AI
