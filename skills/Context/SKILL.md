@@ -57,3 +57,5 @@ The receipt includes the backend timestamp and a manual-copy fallback.
 The event contract includes `schema_version` for versioned receipts.
 The receipt view offers a new-report action that resets the agent draft within
 the current browser session and gives the next report a distinct submission key.
+An HTTP 410 expired-session response clears the browser token and requires an
+explicit new conversation; failed turns are never replayed automatically.

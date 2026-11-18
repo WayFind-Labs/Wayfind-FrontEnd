@@ -132,7 +132,7 @@ export async function sendUserMessage(
   );
 
   if (!response.ok) {
-    if (response.status === 403 || response.status === 401) {
+    if (response.status === 403 || response.status === 401 || response.status === 410) {
       // Do not replay a user turn into a fresh session: that can duplicate a
       // submission or apply a form answer to an unrelated draft.
       clearSession();
@@ -197,7 +197,7 @@ export async function sendFormResponse(
   );
 
   if (!response.ok) {
-    if (response.status === 403 || response.status === 401) {
+    if (response.status === 403 || response.status === 401 || response.status === 410) {
       clearSession();
       throw new Error("Your session expired. Start a new conversation before resending these details.");
     }

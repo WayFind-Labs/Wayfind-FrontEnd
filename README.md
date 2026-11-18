@@ -131,3 +131,5 @@ The client event type accepts `schema_version` for the report receipt.
 After a successful receipt, “Start a new report” asks the agent to clear the
 recorded draft in the current session, then shows the new draft prompt. The
 agent generates a distinct draft and submission key for the next report.
+An HTTP 410 expired-session response clears the browser token and requires an
+explicit new conversation; failed turns are never replayed automatically.
