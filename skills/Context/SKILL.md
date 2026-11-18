@@ -67,3 +67,8 @@ guaranteed response time. Report, complaint and data requests use
 submitted to a third-party endpoint.
 Inline forms distinguish an untouched blank from an explicit “Don’t know”
 choice in the field-status payload.
+Found-child intake offers optional age, clothing, immediate condition and
+visible features one at a time; an explicit unknown choice permits partial
+review without repeatedly asking for that detail.
+The conversational MVP supports English only; Urdu and Roman Urdu are future
+language rollout work.

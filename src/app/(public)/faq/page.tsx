@@ -8,6 +8,7 @@ const questions = [
   ["Can Wayfind confirm a match?", "No. Public users will not receive an unverified identity match. Any potential match must be reviewed through the appropriate child-protection process."],
   ["What should I do in an emergency?", "Contact local emergency services or a trusted child-protection authority immediately. Wayfind does not replace emergency response."],
   ["How is my message handled?", "Your message is processed by Wayfind and its configured AI provider. A report is stored only after you review and confirm it. The MVP administrator is the sole reviewer, but reports are checked irregularly with no guaranteed response time."],
+  ["Which languages can I use?", "The conversational MVP supports English. Urdu and Roman Urdu support are planned for a later release."],
 ];
 
 export default function FaqPage() {

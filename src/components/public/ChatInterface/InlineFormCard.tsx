@@ -76,6 +76,11 @@ const FIELD_LABELS: Record<string, { label: string; placeholder: string; type: "
     placeholder: "e.g. Birthmark on left cheek, glasses",
     type: "text",
   },
+  current_circumstances: {
+    label: "Current condition or immediate needs",
+    placeholder: "For example, appears hurt or needs urgent help",
+    type: "text",
+  },
 };
 
 export function InlineFormCard({ fields, submitted, disabled, onSubmit }: InlineFormCardProps) {

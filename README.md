@@ -142,3 +142,8 @@ has no guaranteed monitoring time. The contact page links directly to
 through the previous third-party form endpoint.
 The inline form sends an explicit field-status map for “Don’t know” selections;
 untouched blank fields are omitted, so the agent can distinguish them.
+The found-child form can request one optional observation at a time, including
+the child's visible condition. “Don’t know” is an explicit skip; it does not
+prevent later review of a useful partial report.
+The conversational MVP supports English only. Urdu and Roman Urdu are future
+language work and are not advertised as active support.

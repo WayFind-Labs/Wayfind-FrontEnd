@@ -98,3 +98,7 @@ monitoring or response time. `contact@wayfind.com` is the public report/data
 contact; the contact page uses an email link rather than a third-party form.
 Inline forms send explicit field status for “Don’t know”; blank fields are not
 treated as declared unknown.
+The found-child flow offers useful optional observations one at a time and
+lets the finder skip what they cannot know before reviewing a partial report.
+English is the only supported conversational language in the MVP. Urdu and
+Roman Urdu require a later evaluated rollout.
