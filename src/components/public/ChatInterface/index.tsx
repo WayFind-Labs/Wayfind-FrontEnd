@@ -206,6 +206,23 @@ export function ChatInterface({ seedMessage, scenario, onBack }: ChatInterfacePr
     }
   }
 
+  async function handleNewReport() {
+    if (isProcessing) return;
+    setIsProcessing(true);
+    setError(null);
+    try {
+      const events = await sendFormResponse({ new_found_report: true });
+      const failedEvent = events.find((event) => event.type === "error");
+      if (failedEvent) throw new Error(failedEvent.message || "Could not start a new report.");
+      setMessages([]);
+      processEvents(events);
+    } catch (requestError) {
+      setError(requestError instanceof Error ? requestError.message : "Could not start a new report.");
+    } finally {
+      setIsProcessing(false);
+    }
+  }
+
   const scenarioMeta = scenario ? SCENARIO_LABELS[scenario] : null;
 
   return (
@@ -225,7 +242,7 @@ export function ChatInterface({ seedMessage, scenario, onBack }: ChatInterfacePr
             </span>
           )}
           {onBack && messages.some((message) => message.recordedReport) && (
-            <button type="button" className="agent-back-btn" onClick={onBack}>
+            <button type="button" className="agent-back-btn" onClick={() => void handleNewReport()} disabled={isProcessing}>
               Start a new report
             </button>
           )}

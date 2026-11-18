@@ -128,5 +128,6 @@ and retention without claiming automatic authority notification or encryption.
 The report receipt shows the committed timestamp, Wayfind reference, copy
 feedback/fallback and direct-authority guidance.
 The client event type accepts `schema_version` for the report receipt.
-After a successful receipt, “Start a new report” returns to the landing page;
-choosing Found Child creates a new browser session and submission key.
+After a successful receipt, “Start a new report” asks the agent to clear the
+recorded draft in the current session, then shows the new draft prompt. The
+agent generates a distinct draft and submission key for the next report.
