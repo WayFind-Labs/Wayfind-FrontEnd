@@ -54,7 +54,7 @@ export function PublicShell({
         <div className="public-topbar-row">
           <div className="public-topbar-leading">
             <div className="public-topbar-brand">
-              <Image src="/icons/WayFindLogo.jpg" alt="Wayfind" width={36} height={36} priority />
+              <Image src="/icons/WayFindLogo.jpg" alt="Wayfind" width={36} height={36} />
               <span className="public-topbar-brand-copy"><strong>Wayfind</strong><small>Child safety assistant</small></span>
             </div>
             <div className="public-topbar-start">{pathname !== "/" ? <button className="public-back" type="button" onClick={() => router.back()} aria-label="Go back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg></button> : null}</div>
