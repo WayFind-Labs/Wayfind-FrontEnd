@@ -65,3 +65,5 @@ Public copy states the sole administrator checks reports irregularly with no
 guaranteed response time. Report, complaint and data requests use
 `contact@wayfind.com` through the visitor's email client; no contact form is
 submitted to a third-party endpoint.
+Inline forms distinguish an untouched blank from an explicit “Don’t know”
+choice in the field-status payload.

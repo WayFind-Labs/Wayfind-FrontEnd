@@ -140,3 +140,5 @@ The public notice and receipt state that sole-admin review is irregular and
 has no guaranteed monitoring time. The contact page links directly to
 `contact@wayfind.com` for report/data requests; it no longer sends messages
 through the previous third-party form endpoint.
+The inline form sends an explicit field-status map for “Don’t know” selections;
+untouched blank fields are omitted, so the agent can distinguish them.

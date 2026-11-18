@@ -103,14 +103,16 @@ export function InlineFormCard({ fields, submitted, disabled, onSubmit }: Inline
     setErrorMessage(null);
 
     const payload: Record<string, unknown> = {};
+    const fieldStatuses: Record<string, "known" | "unknown"> = {};
     for (const field of fields) {
       if (unknownFlags[field]) {
         payload[field] = null;
+        fieldStatuses[field] = "unknown";
       } else {
         const val = formValues[field]?.trim();
-        if (!val) {
-          payload[field] = null;
-        } else if (FIELD_LABELS[field]?.type === "number") {
+        if (!val) continue;
+        fieldStatuses[field] = "known";
+        if (FIELD_LABELS[field]?.type === "number") {
           const num = Number(val);
           payload[field] = isNaN(num) ? val : num;
         } else {
@@ -118,6 +120,12 @@ export function InlineFormCard({ fields, submitted, disabled, onSubmit }: Inline
         }
       }
     }
+    if (Object.keys(fieldStatuses).length === 0) {
+      setErrorMessage("Add a detail or choose ‘Don’t know’ before continuing.");
+      setIsSubmitting(false);
+      return;
+    }
+    payload._field_statuses = fieldStatuses;
 
     try {
       await onSubmit(payload);
