@@ -81,6 +81,16 @@ const FIELD_LABELS: Record<string, { label: string; placeholder: string; type: "
     placeholder: "For example, appears hurt or needs urgent help",
     type: "text",
   },
+  reporter_name: {
+    label: "Your full name",
+    placeholder: "First and last name",
+    type: "text",
+  },
+  reporter_contact: {
+    label: "Your phone number",
+    placeholder: "+92 300 1234567",
+    type: "text",
+  },
 };
 
 export function InlineFormCard({ fields, submitted, disabled, onSubmit }: InlineFormCardProps) {
@@ -176,14 +186,14 @@ export function InlineFormCard({ fields, submitted, disabled, onSubmit }: Inline
             <div key={field} className={`inline-field-group ${isUnknown ? "is-unknown" : ""}`}>
               <div className="inline-field-top">
                 <label className="inline-field-label" htmlFor={`${formId}-${field}`}>{meta.label}</label>
-                <button
+                {!(["reporter_name", "reporter_contact"].includes(field)) && <button
                   type="button"
                   className={`unknown-toggle-btn ${isUnknown ? "active" : ""}`}
                   onClick={() => handleToggleUnknown(field)}
                   disabled={disabled}
                 >
                   {isUnknown ? "✓ Don't know" : "Don't know"}
-                </button>
+                </button>}
               </div>
 
               {meta.type === "radio" && meta.options ? (

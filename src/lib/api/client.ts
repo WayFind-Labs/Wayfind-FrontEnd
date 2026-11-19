@@ -73,15 +73,20 @@ export async function getOrCreateSession(): Promise<SessionData> {
   if (cached) return cached;
 
   const baseUrl = getBackendBaseUrl();
-  const response = await fetch(`${baseUrl}/api/sessions`, {
+  const create = () => fetch(`${baseUrl}/api/sessions`, {
     method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
+    headers: { "Content-Type": "application/json" },
   });
+  let response = await create();
+  if (response.status === 503) {
+    await new Promise((resolve) => setTimeout(resolve, 500));
+    response = await create();
+  }
 
   if (!response.ok) {
-    throw new Error(`Failed to initialize session (${response.status})`);
+    throw new Error(response.status === 503
+      ? "The conversation service is temporarily unavailable. Please try again shortly."
+      : `Failed to initialize session (${response.status})`);
   }
 
   const data = (await response.json()) as { session_id: string; token: string };

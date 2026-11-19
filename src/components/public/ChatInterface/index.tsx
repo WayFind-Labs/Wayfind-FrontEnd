@@ -10,8 +10,6 @@ export type ChatScenario = "register" | "search" | "found";
 
 const examples = [
   "I found a child alone near Saddar",
-  "I am looking for my 8-year-old son who went missing in Gulberg",
-  "Where is the nearest authorized child intake shelter?",
 ];
 
 interface ChatInterfaceProps {
@@ -274,8 +272,9 @@ export function ChatInterface({ seedMessage, scenario, onBack }: ChatInterfacePr
 
       {scenario === "found" && (
         <aside className="found-child-safety" aria-label="Immediate safety guidance">
-          <strong>If the child is in immediate danger</strong>
-          <p>Call your local emergency or child-protection service now. Stay with the child in a visible public place, do not take them home or in a vehicle, and do not post their photo or location online. You can tell Wayfind where you found the child when you are ready to record the report.</p>
+          <strong>If the child is in danger or seriously hurt, move to safety and call local emergency services now.</strong>
+          <p>Stay with the child in a visible public place. Do not take them home or share their photo or location online.</p>
+          <p>Wayfind does not contact authorities. Tell me where you found the child when you are ready.</p>
         </aside>
       )}
 
@@ -293,11 +292,11 @@ export function ChatInterface({ seedMessage, scenario, onBack }: ChatInterfacePr
           <div className="agent-empty-space" aria-hidden="true" />
         )}
         {isProcessing && <div className="agent-processing" aria-live="polite"><span className="processing-dot" /> Wayfind is thinking</div>}
-        {error && <div className="alert alert-error" role="alert">{error} Check your connection and try again.</div>}
+        {error && <div className="alert alert-error" role="alert">{error}</div>}
       </div>
 
       <div className="agent-composer-wrap">
-        {messages.length === 0 && (
+        {messages.length === 0 && !seedMessage && (
           <div className="prompt-examples" aria-label="Example prompts">
             <p className="prompt-examples-label">Try starting with</p>
             <div className="prompt-example-list">

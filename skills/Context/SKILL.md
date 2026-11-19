@@ -70,5 +70,15 @@ choice in the field-status payload.
 Found-child intake offers optional age, clothing, immediate condition and
 visible features one at a time; an explicit unknown choice permits partial
 review without repeatedly asking for that detail.
+The found-child path uses chat questions rather than mandatory inline forms.
+It asks the finder for a full name and phone before review. The safety callout
+puts emergency action first, and the chat renders short paragraphs with space.
+Session creation retries one transient 503; persistent failure is shown.
+The prototype landing keeps the found-child flow active and displays search
+and advance registration as disabled “Coming soon” cards. Shelter dashboard
+routes return 404. The back/re-entry path keeps the session token so the
+authenticated snapshot can restore the draft or receipt.
+The prototype chat shows no deferred search/shelter examples and renders one
+explicit service-error message.
 The conversational MVP supports English only; Urdu and Roman Urdu are future
 language rollout work.

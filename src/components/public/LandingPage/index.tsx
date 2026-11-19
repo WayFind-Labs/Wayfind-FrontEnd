@@ -42,7 +42,7 @@ function IconSearch() {
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <circle cx="11" cy="11" r="8" />
       <path d="m21 21-4.35-4.35" />
-      <path d="M11 8v3m0 0v3m0-3h3m-3 0H8" />
+      <path d="M11 8v3m0 0v3m0-3h3m0 0H8" />
     </svg>
   );
 }
@@ -237,17 +237,16 @@ export function LandingPage({ onSelectScenario }: LandingPageProps) {
         <p className={`t-label ${styles.heroLabel}`}>Wayfind · Child Safety</p>
 
         <h1 className={styles.heroTitle}>
-          How can we<br />help you today?
+          Found a child?<br />We can help.
         </h1>
 
         <p className={styles.heroSubtitle}>
-          Choose the option that best describes your situation.
-          We&apos;ll guide you step by step — no lengthy forms.
+          Tell us what happened. We&apos;ll guide you through safe next steps and help you record a report.
         </p>
       </header>
 
       {/* Scenario cards */}
-      <main className={styles.cardGrid} aria-label="Choose your situation">
+      <main className={styles.cardGrid} aria-label="Start a found-child report">
         {/* Primary Hero Flow: Found a Child (MVP Core) */}
         <button
           type="button"
@@ -262,12 +261,12 @@ export function LandingPage({ onSelectScenario }: LandingPageProps) {
           <div className={styles.cardBody}>
             <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "4px" }}>
               <span className="badge badge-teal" style={{ fontSize: "11px", padding: "2px 8px" }}>
-                Active Guidance MVP
+                Found-child prototype
               </span>
             </div>
-            <h2 className={styles.cardTitle}>I found an unaccompanied child — what do I do?</h2>
+            <h2 className={styles.cardTitle}>I found a child. What should I do?</h2>
             <p id="desc-found" className={styles.cardDesc}>
-              Should you call the police, an orphanage, or share photos on WhatsApp groups? If you don&apos;t know, don&apos;t worry — Wayfind will guide you immediately on safe, lawful child protection protocols.
+              Get immediate safety guidance. Share what you know at your own pace, then review and record a report.
             </p>
           </div>
           <span className={styles.cardChevron}>
@@ -275,7 +274,6 @@ export function LandingPage({ onSelectScenario }: LandingPageProps) {
           </span>
         </button>
 
-        {/* Roadmap Feature 1: Missing Child Search */}
         <button
           type="button"
           className={`${styles.scenarioCard} ${styles.cardSearch}`}
@@ -283,26 +281,15 @@ export function LandingPage({ onSelectScenario }: LandingPageProps) {
           id="card-search-child"
           aria-describedby="desc-search"
         >
-          <span className={`${styles.cardIcon} ${styles.iconError}`}>
-            <IconSearch />
-          </span>
+          <span className={`${styles.cardIcon} ${styles.iconError}`}><IconSearch /></span>
           <div className={styles.cardBody}>
-            <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "4px" }}>
-              <span className="badge badge-secondary" style={{ fontSize: "11px", padding: "2px 8px" }}>
-                Coming later
-              </span>
-            </div>
+            <span className="badge badge-secondary">Coming soon</span>
             <h2 className={styles.cardTitle}>I am looking for my lost child</h2>
-            <p id="desc-search" className={styles.cardDesc}>
-              Searching for a missing child is not available in this MVP.
-            </p>
+            <p id="desc-search" className={styles.cardDesc}>Missing-child search is planned for a later release.</p>
           </div>
-          <span className={styles.cardChevron}>
-            <IconArrow />
-          </span>
+          <span className={styles.cardChevron}><IconArrow /></span>
         </button>
 
-        {/* Roadmap Feature 2: Pre-Register Child */}
         <button
           type="button"
           className={`${styles.scenarioCard} ${styles.cardRegister}`}
@@ -310,23 +297,13 @@ export function LandingPage({ onSelectScenario }: LandingPageProps) {
           id="card-register-child"
           aria-describedby="desc-register"
         >
-          <span className={`${styles.cardIcon} ${styles.iconAccent}`}>
-            <IconChild />
-          </span>
+          <span className={`${styles.cardIcon} ${styles.iconAccent}`}><IconChild /></span>
           <div className={styles.cardBody}>
-            <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "4px" }}>
-              <span className="badge badge-secondary" style={{ fontSize: "11px", padding: "2px 8px" }}>
-                Coming later
-              </span>
-            </div>
-            <h2 className={styles.cardTitle}>Register child on Wayfind (Proactive)</h2>
-            <p id="desc-register" className={styles.cardDesc}>
-              Proactive child registration is not available in this MVP.
-            </p>
+            <span className="badge badge-secondary">Coming soon</span>
+            <h2 className={styles.cardTitle}>Register your child in advance</h2>
+            <p id="desc-register" className={styles.cardDesc}>Advance child registration is planned for a later release.</p>
           </div>
-          <span className={styles.cardChevron}>
-            <IconArrow />
-          </span>
+          <span className={styles.cardChevron}><IconArrow /></span>
         </button>
       </main>
 

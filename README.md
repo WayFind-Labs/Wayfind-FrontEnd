@@ -142,8 +142,18 @@ has no guaranteed monitoring time. The contact page links directly to
 through the previous third-party form endpoint.
 The inline form sends an explicit field-status map for “Don’t know” selections;
 untouched blank fields are omitted, so the agent can distinguish them.
-The found-child form can request one optional observation at a time, including
-the child's visible condition. “Don’t know” is an explicit skip; it does not
-prevent later review of a useful partial report.
+Found-child intake now asks one natural chat question at a time. The finder can
+say “I don’t know” for optional child observations; the conversation later asks
+for the finder’s full name and phone before review. The private draft summary
+shows these details, while the receipt does not. Chat paragraphs render with
+spacing and the emergency callout leads with the urgent action. A transient
+session creation 503 gets one bounded retry before an honest error message.
+The prototype landing page keeps found-child reporting active and shows
+missing-child search and advance registration as disabled “Coming soon” cards. Shelter
+dashboard routes return 404 until the later admin experience is designed.
+Returning to the landing page no longer clears the session token; selecting
+the found-child flow restores the server-owned draft or receipt when available.
+The empty chat no longer suggests deferred search or shelter prompts, and
+service errors display their own concise message without duplicate advice.
 The conversational MVP supports English only. Urdu and Roman Urdu are future
 language work and are not advertised as active support.

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 
 export const metadata: Metadata = {
   title: "Shelter Operations",
@@ -10,14 +11,6 @@ export const metadata: Metadata = {
  * Operational layout hierarchy for shelter staff and case workers.
  * Structural placeholder awaiting sidebar, topbar, and panel composition.
  */
-export default function ShelterLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
-  return (
-    <div data-experience="shelter" style={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}>
-      {children}
-    </div>
-  );
+export default function ShelterLayout() {
+  notFound();
 }

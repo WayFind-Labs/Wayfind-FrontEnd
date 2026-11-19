@@ -40,7 +40,9 @@ export function MessageList({
           className={message.role === "user" ? "message-row user" : "message-row agent"}
         >
           <div className={message.role === "user" ? "msg-user" : "msg-agent"}>
-            {message.content && <p>{message.content}</p>}
+            {message.content && message.content.split("\n\n").filter(Boolean).map((paragraph, index) => (
+              <p key={index} style={{ whiteSpace: "pre-line" }}>{paragraph}</p>
+            ))}
 
             {/* Inline Form prompt from request_information */}
             {message.formFields && message.formFields.length > 0 && onFormSubmit && (

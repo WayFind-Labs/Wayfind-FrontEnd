@@ -100,5 +100,15 @@ Inline forms send explicit field status for “Don’t know”; blank fields are
 treated as declared unknown.
 The found-child flow offers useful optional observations one at a time and
 lets the finder skip what they cannot know before reviewing a partial report.
+Found-child questions appear as natural chat turns, with required finder full
+name and phone asked before review. Contact stays in the private draft and
+never appears in the receipt. The safety callout is action-first; message
+paragraphs have space for scanning. A transient 503 on session creation gets
+one bounded retry and an explicit failure if the service stays unavailable.
+The found-child card is active; two disabled “Coming soon” cards remain for
+search and advance registration. Direct shelter
+pages return 404. Back and re-entry retain the session for snapshot restore.
+The empty chat omits deferred search/shelter prompt examples and does not add
+duplicate advice after a service error.
 English is the only supported conversational language in the MVP. Urdu and
 Roman Urdu require a later evaluated rollout.
