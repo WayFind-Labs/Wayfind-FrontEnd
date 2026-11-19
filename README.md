@@ -148,6 +148,16 @@ for the finder’s full name and phone before review. The private draft summary
 shows these details, while the receipt does not. Chat paragraphs render with
 spacing and the emergency callout leads with the urgent action. A transient
 session creation 503 gets one bounded retry before an honest error message.
+Optional questions also show a Skip button that records an explicit unknown.
+An open draft has a Clear draft action. A recorded receipt can be dismissed to
+start another report; the saved report remains in the database. Agent message
+paragraphs have visible spacing, and finder-contact wording refers to a
+possible handover to a verified parent or guardian.
+The found-child prototype is scoped to Karachi. The safety callout offers
+`tel:15` for Sindh Police, `tel:1122` for emergency rescue and `tel:1121` for
+child-rights help. Calling comes before finishing the report. A clicked link
+opens the device phone app and leaves the draft available; the return prompt
+does not claim that the call connected or that Wayfind contacted anyone.
 The prototype landing page keeps found-child reporting active and shows
 missing-child search and advance registration as disabled “Coming soon” cards. Shelter
 dashboard routes return 404 until the later admin experience is designed.

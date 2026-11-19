@@ -22,11 +22,16 @@ Wayfind provides a fast, accessible, trauma-informed interface for child safety,
 | Route / Flow | User Role | Workflow & Guidance |
 |---|---|---|
 | **Landing Page** (`/`) | Public / Guardian / Finder | Single home entry displaying the 3 primary scenario cards: Register Child, Looking for Lost Child, and Found a Lost Child. |
-| **1. Child Registration Flow** | Guardian | Pre-registration for safe children (`REGISTERED_SAFE`). Progressive capture of baseline photos, physical traits, medical needs, and emergency contacts. |
-| **2. Found a Lost Child Flow** | Citizen / Shelter | Found child intake report. Immediate safety guidance (safe public area, nearest shelter/police, child helpline 1098/emergency) + progressive intake. |
-| **3. Looking for Lost Child Flow** | Guardian / Public | Emergency or historical cold-case search. If registered children exist, shows them by name with option to pick or add new; if none exist, flows straight to progressive search intake. Sets status to `MISSING`, triggers temporal matching from $T_{\text{lost}}$, and provides crisis companion support. |
+| **1. Child Registration Flow** | Guardian | Future; disabled Coming soon card in the prototype. |
+| **2. Found a Lost Child Flow** | Finder | Active Karachi prototype with safety guidance, call options, progressive intake and report receipt. |
+| **3. Looking for Lost Child Flow** | Guardian / Public | Future; disabled Coming soon card in the prototype. |
 | `/guardian/dashboard` | Guardian | Manage registered children profiles and quick-trigger emergency search. |
 | `/shelter/cases` (`/admin/review`) | Staff | Human-in-the-loop candidate match verification queue. |
+
+The Karachi prototype offers Sindh Police 15, emergency rescue 1122 and
+child-rights help 1121 before report completion. A `tel:` link opens the device
+dialer; Wayfind does not observe whether the call connected. The draft stays
+available when the finder returns.
 | `/help` | Public | Emergency guidance, shelter directories, child protection hotline links. |
  
 ---

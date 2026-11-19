@@ -73,6 +73,10 @@ review without repeatedly asking for that detail.
 The found-child path uses chat questions rather than mandatory inline forms.
 It asks the finder for a full name and phone before review. The safety callout
 puts emergency action first, and the chat renders short paragraphs with space.
+The Karachi prototype displays dial links for Sindh Police 15, emergency
+Rescue 1122, and child-rights help 1121 before report completion. Clicking a
+link opens the device phone handler; it cannot prove a call connected. The
+draft stays available and a return prompt invites the finder to continue.
 Session creation retries one transient 503; persistent failure is shown.
 The prototype landing keeps the found-child flow active and displays search
 and advance registration as disabled “Coming soon” cards. Shelter dashboard

@@ -419,6 +419,7 @@ button, input, select, textarea {
   font-size: 14px;
   line-height: 1.5;
 }
+.msg-agent p + p, .msg-user p + p { margin-top: var(--sp-3); }
 .msg-agent-actions {
   display: flex;
   flex-wrap: wrap;
@@ -1175,6 +1176,9 @@ button, input, select, textarea {
 
 .found-child-safety p { margin: 0.35rem 0 0; }
 .found-child-safety a { font-weight: 700; text-decoration: underline; }
+.found-child-call-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.75rem 0; }
+.found-child-call-actions a { display: inline-flex; align-items: center; min-height: 44px; padding: 0.5rem 0.75rem; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--surface); color: var(--teal); text-decoration: none; }
+.found-child-call-actions a:hover, .found-child-call-actions a:focus-visible { border-color: var(--teal); background: var(--teal-tint); text-decoration: underline; }
 .inline-recorded-case-card { margin-top: 0.75rem; }
 .agent-back-btn {
   display: inline-flex;

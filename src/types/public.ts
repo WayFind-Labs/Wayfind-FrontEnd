@@ -23,6 +23,8 @@ export interface ConversationTurn {
   submittedAt?: string;
   requiresConfirmation?: boolean;
   draftId?: string;
+  optionalField?: string;
+  skipped?: boolean;
   formDataSubmitted?: boolean;
 }
 

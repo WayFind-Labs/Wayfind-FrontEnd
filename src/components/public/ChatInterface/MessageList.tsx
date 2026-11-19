@@ -13,6 +13,8 @@ interface MessageListProps {
   onImageUpload?: (mediaId: string) => Promise<void>;
   onConfirm?: (draftId: string) => Promise<void>;
   onCancel?: (draftId: string) => Promise<void>;
+  onSkip?: (field: string, turnId: string) => Promise<void>;
+  onStartAnother?: () => Promise<void>;
   isProcessing?: boolean;
 }
 
@@ -22,11 +24,14 @@ export function MessageList({
   onImageUpload,
   onConfirm,
   onCancel,
+  onSkip,
+  onStartAnother,
   isProcessing,
 }: MessageListProps) {
   const listRef = useRef<HTMLDivElement>(null);
   const activeFormId = [...messages].reverse().find((message) => message.formFields)?.id;
   const activeConfirmationId = [...messages].reverse().find((message) => message.requiresConfirmation)?.id;
+  const latestAgentId = [...messages].reverse().find((message) => message.role === "agent")?.id;
 
   useEffect(() => {
     listRef.current?.scrollTo({ top: listRef.current.scrollHeight, behavior: "smooth" });
@@ -67,7 +72,14 @@ export function MessageList({
               />
             )}
             {message.recordedReport && message.caseReference && (
-              <InlineRecordedCaseCard caseReference={message.caseReference} submittedAt={message.submittedAt} />
+              <InlineRecordedCaseCard caseReference={message.caseReference} submittedAt={message.submittedAt} onStartAnother={onStartAnother} isProcessing={isProcessing} />
+            )}
+            {message.optionalField && !message.skipped && message.id === latestAgentId && onSkip && (
+              <div className="msg-agent-actions">
+                <button type="button" className="btn btn-secondary btn-sm" disabled={isProcessing} onClick={() => void onSkip(message.optionalField!, message.id)}>
+                  Skip for now
+                </button>
+              </div>
             )}
             {message.requiresConfirmation && message.draftId && onConfirm && (
               <div className="msg-agent-actions">
@@ -75,7 +87,7 @@ export function MessageList({
                   Confirm and record report
                 </button>
                 {onCancel && <button type="button" className="btn btn-secondary btn-sm" disabled={isProcessing || message.id !== activeConfirmationId} onClick={() => void onCancel(message.draftId!)}>
-                  Cancel draft
+                  Clear draft
                 </button>}
               </div>
             )}

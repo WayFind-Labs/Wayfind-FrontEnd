@@ -11,6 +11,7 @@ export type ChatScenario = "register" | "search" | "found";
 const examples = [
   "I found a child alone near Saddar",
 ];
+const CALL_RETURN_KEY = "wayfind_karachi_call_opened";
 
 interface ChatInterfaceProps {
   /** Pre-seed text sent automatically on mount to establish intent context */
@@ -31,7 +32,26 @@ export function ChatInterface({ seedMessage, scenario, onBack }: ChatInterfacePr
   const [messages, setMessages] = useState<ConversationTurn[]>([]);
   const [isProcessing, setIsProcessing] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [showCallReturn, setShowCallReturn] = useState(false);
   const seededRef = useRef(false);
+
+  useEffect(() => {
+    const showReturnPrompt = () => {
+      if (sessionStorage.getItem(CALL_RETURN_KEY) === "1") setShowCallReturn(true);
+    };
+    showReturnPrompt();
+    window.addEventListener("focus", showReturnPrompt);
+    document.addEventListener("visibilitychange", showReturnPrompt);
+    return () => {
+      window.removeEventListener("focus", showReturnPrompt);
+      document.removeEventListener("visibilitychange", showReturnPrompt);
+    };
+  }, []);
+
+  const noteCallOpened = () => {
+    sessionStorage.setItem(CALL_RETURN_KEY, "1");
+    setShowCallReturn(true);
+  };
 
   // Restore the server-owned draft or receipt before starting a new turn.
   useEffect(() => {
@@ -68,6 +88,8 @@ export function ChatInterface({ seedMessage, scenario, onBack }: ChatInterfacePr
           content: evt.content,
           status: "completed",
           timestamp,
+          draftId: evt.draft_id,
+          optionalField: evt.optional_field,
         });
       } else if (evt.type === "request_information" && evt.fields && evt.fields.length > 0) {
         newTurns.push({
@@ -233,7 +255,48 @@ export function ChatInterface({ seedMessage, scenario, onBack }: ChatInterfacePr
     }
   }
 
+  async function handleSkip(field: string, turnId: string) {
+    if (isProcessing) return;
+    const allowed = ["age", "clothing", "current_circumstances", "identifying_features"];
+    if (!allowed.includes(field)) return;
+    setIsProcessing(true);
+    setError(null);
+    try {
+      const statusField = field === "age" ? "approx_age" : field;
+      const events = await sendFormResponse({ _field_statuses: { [statusField]: "unknown" } });
+      const failedEvent = events.find((event) => event.type === "error");
+      if (failedEvent) throw new Error(failedEvent.message || "Could not skip this detail.");
+      setMessages((current) => [...current.map((turn) =>
+        turn.id === turnId ? { ...turn, skipped: true } : turn
+      ), { id: `user-skip-${Date.now()}`, role: "user", content: "Skipped this detail.", status: "completed", timestamp: new Date().toISOString() }]);
+      processEvents(events);
+    } catch (requestError) {
+      setError(requestError instanceof Error ? requestError.message : "Could not skip this detail.");
+    } finally {
+      setIsProcessing(false);
+    }
+  }
+
+  async function handleClearDraft(draftId: string) {
+    if (isProcessing) return;
+    setIsProcessing(true);
+    setError(null);
+    try {
+      const events = await sendFormResponse({ cancel_found_report: true, draft_id: draftId });
+      const failedEvent = events.find((event) => event.type === "error");
+      if (failedEvent) throw new Error(failedEvent.message || "Could not clear this draft.");
+      setMessages([]);
+      processEvents(events);
+    } catch (requestError) {
+      setError(requestError instanceof Error ? requestError.message : "Could not clear this draft.");
+    } finally {
+      setIsProcessing(false);
+    }
+  }
+
   const scenarioMeta = scenario ? SCENARIO_LABELS[scenario] : null;
+  const activeDraftId = [...messages].reverse().find((message) => message.draftId)?.draftId;
+  const hasRecordedReport = messages.some((message) => message.recordedReport);
 
   return (
     <section className={`agent-workspace${messages.length > 0 ? " has-messages" : ""}`} aria-labelledby="agent-title">
@@ -251,9 +314,9 @@ export function ChatInterface({ seedMessage, scenario, onBack }: ChatInterfacePr
               {scenarioMeta.label}
             </span>
           )}
-          {onBack && messages.some((message) => message.recordedReport) && (
-            <button type="button" className="agent-back-btn" onClick={() => void handleNewReport()} disabled={isProcessing}>
-              Start a new report
+          {scenario === "found" && activeDraftId && !hasRecordedReport && (
+            <button type="button" className="agent-back-btn" onClick={() => void handleClearDraft(activeDraftId)} disabled={isProcessing}>
+              Clear draft
             </button>
           )}
         </div>
@@ -272,9 +335,20 @@ export function ChatInterface({ seedMessage, scenario, onBack }: ChatInterfacePr
 
       {scenario === "found" && (
         <aside className="found-child-safety" aria-label="Immediate safety guidance">
-          <strong>If the child is in danger or seriously hurt, move to safety and call local emergency services now.</strong>
+          <strong>In Karachi, call for help before finishing this report.</strong>
+          <p>If the child is in danger or seriously hurt, move to safety and call now.</p>
+          <div className="found-child-call-actions" aria-label="Karachi help numbers">
+            <a href="tel:15" onClick={noteCallOpened}>Call police · 15</a>
+            <a href="tel:1122" onClick={noteCallOpened}>Call rescue · 1122</a>
+            <a href="tel:1121" onClick={noteCallOpened}>Child-rights help · 1121</a>
+          </div>
+          <p>Outside Karachi? Call your local emergency service instead.</p>
           <p>Stay with the child in a visible public place. Do not take them home or share their photo or location online.</p>
-          <p>Wayfind does not contact authorities. Tell me where you found the child when you are ready.</p>
+          {showCallReturn ? (
+            <p role="status">When you return from the phone app, continue your report here. Your draft is still open. Wayfind cannot tell whether the call connected.</p>
+          ) : (
+            <p>Wayfind does not make calls or contact authorities. Your draft stays here while you open the phone app.</p>
+          )}
         </aside>
       )}
 
@@ -285,7 +359,9 @@ export function ChatInterface({ seedMessage, scenario, onBack }: ChatInterfacePr
             onFormSubmit={handleFormSubmit}
             onImageUpload={handleImageUpload}
             onConfirm={(draftId) => handleFormSubmit({ confirm_found_report: true, draft_id: draftId }).catch(() => {})}
-            onCancel={(draftId) => handleFormSubmit({ cancel_found_report: true, draft_id: draftId }).catch(() => {})}
+            onCancel={handleClearDraft}
+            onSkip={handleSkip}
+            onStartAnother={handleNewReport}
             isProcessing={isProcessing}
           />
         ) : (
