@@ -6,6 +6,14 @@ description: >
 
 # Wayfind Client Context — Detailed Reference
 
+## Temporary Render deployment
+
+The agent repository's Blueprint connects four Docker services. The frontend
+is the public entry point and rewrites same-origin `/api/*` requests to a
+private gateway. `NEXT_PUBLIC_USE_SAME_ORIGIN_API=true` selects this browser
+path; `BACKEND_INTERNAL_HOSTPORT` comes from Render at build time. Local
+development retains its explicit backend URL fallback.
+
 ## Core Philosophy
  
 Wayfind provides a fast, accessible, trauma-informed interface for child safety, lost child recovery, and found child reporting.

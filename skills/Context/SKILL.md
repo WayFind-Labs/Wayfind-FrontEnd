@@ -8,6 +8,13 @@ description: >
 
 # Shelter / Wayfind Client Context
 
+## Temporary Render deployment
+
+The Docker frontend uses a same-origin `/api/*` rewrite when
+`NEXT_PUBLIC_USE_SAME_ORIGIN_API=true`. The gateway's Render private hostport is
+injected at build time. Only the Next.js service is public in the Blueprint;
+Neon, Layerbase, and Groq secrets stay on backend services.
+
 Wayfind is a mission-critical web application for child pre-registration, missing child SOS broadcasting, found child intake, and trauma-informed crisis assistance.
 
 ---

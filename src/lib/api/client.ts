@@ -53,6 +53,9 @@ export function getCachedSession(): SessionData | null {
  */
 export function getBackendBaseUrl(): string {
   if (typeof window !== "undefined") {
+    if (process.env.NEXT_PUBLIC_USE_SAME_ORIGIN_API === "true") {
+      return window.location.origin;
+    }
     return (
       process.env.NEXT_PUBLIC_BACKEND_URL ||
       process.env.NEXT_PUBLIC_API_URL?.replace(/\/api\/?$/, "") ||
@@ -61,6 +64,9 @@ export function getBackendBaseUrl(): string {
   }
   return (
     process.env.BACKEND_INTERNAL_URL ||
+    (process.env.BACKEND_INTERNAL_HOSTPORT
+      ? `http://${process.env.BACKEND_INTERNAL_HOSTPORT}`
+      : undefined) ||
     process.env.NEXT_PUBLIC_BACKEND_URL ||
     "http://localhost:8001"
   );

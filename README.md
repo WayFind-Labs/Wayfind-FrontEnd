@@ -1,5 +1,15 @@
 # Wayfind — Shelter & Case-Records PWA
 
+## Render container
+
+The root `Dockerfile` builds this Next.js app for the four-service Blueprint
+in `WayFindMCPClient/render.yaml`. Render injects the gateway's private
+`BACKEND_INTERNAL_HOSTPORT` during the Docker build. In this deployment,
+`NEXT_PUBLIC_USE_SAME_ORIGIN_API=true` makes browser requests use this web
+service's `/api/*` path; Next.js rewrites them to the private gateway. Local
+development still uses `NEXT_PUBLIC_BACKEND_URL` when the flag is unset. Set
+no Neon, Layerbase, or Groq secrets on the frontend.
+
 A Progressive Web App (PWA) built for humanitarian organizations, shelters, case workers, and partner NGOs. Designed as a real, daily-use application for tracking children in care, managing cases, and cross-checking reports.
 
 ---
