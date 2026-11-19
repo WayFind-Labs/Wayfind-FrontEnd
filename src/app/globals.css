@@ -419,7 +419,7 @@ button, input, select, textarea {
   font-size: 14px;
   line-height: 1.5;
 }
-.msg-agent p + p, .msg-user p + p { margin-top: var(--sp-3); }
+.msg-agent p + p, .msg-user p + p { margin-top: var(--sp-4); }
 .msg-agent-actions {
   display: flex;
   flex-wrap: wrap;
@@ -1040,7 +1040,7 @@ button, input, select, textarea {
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: var(--sp-3);
+  gap: var(--sp-4);
   overflow-y: auto;
   padding-bottom: var(--sp-5);
 }

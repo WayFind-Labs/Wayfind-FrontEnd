@@ -32,6 +32,8 @@ The Karachi prototype offers Sindh Police 15, emergency rescue 1122 and
 child-rights help 1121 before report completion. A `tel:` link opens the device
 dialer; Wayfind does not observe whether the call connected. The draft stays
 available when the finder returns.
+The first agent safety reply is split into short paragraphs with visible
+spacing between paragraphs and chat turns.
 | `/help` | Public | Emergency guidance, shelter directories, child protection hotline links. |
  
 ---

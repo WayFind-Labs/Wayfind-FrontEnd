@@ -153,6 +153,8 @@ An open draft has a Clear draft action. A recorded receipt can be dismissed to
 start another report; the saved report remains in the database. Agent message
 paragraphs have visible spacing, and finder-contact wording refers to a
 possible handover to a verified parent or guardian.
+The opening safety reply is broken into short paragraphs, with extra space
+between chat paragraphs and consecutive message bubbles for easier scanning.
 The found-child prototype is scoped to Karachi. The safety callout offers
 `tel:15` for Sindh Police, `tel:1122` for emergency rescue and `tel:1121` for
 child-rights help. Calling comes before finishing the report. A clicked link
