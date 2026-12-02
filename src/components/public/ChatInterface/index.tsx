@@ -24,7 +24,7 @@ interface ChatInterfaceProps {
 
 const SCENARIO_LABELS: Record<ChatScenario, { label: string; color: string }> = {
   register: { label: "Registering a child", color: "accent" },
-  search:   { label: "Searching for a lost child", color: "error" },
+  search:   { label: "Reporting a missing child", color: "error" },
   found:    { label: "Found a child", color: "teal" },
 };
 
@@ -129,6 +129,7 @@ export function ChatInterface({ seedMessage, scenario, onBack }: ChatInterfacePr
           timestamp,
           requiresConfirmation: true,
           draftId: evt.draft_id,
+          schemaVersion: evt.schema_version,
         });
       } else if (evt.type === "submission_complete") {
         const reference = evt.record_id || evt.case_reference;
@@ -136,12 +137,17 @@ export function ChatInterface({ seedMessage, scenario, onBack }: ChatInterfacePr
         newTurns.push({
           id: uniqueId,
           role: "agent",
-          content: "Your found-child report has been recorded. Keep this reference for follow-up.",
+          content: evt.schema_version === "MissingChildReportV1"
+            ? "Your missing-child report has been recorded. Keep this reference for follow-up. Wayfind has not started a search."
+            : evt.schema_version === "AdvanceChildRegistrationV1"
+              ? "The advance registration has been recorded. Keep this reference for follow-up."
+              : "Your found-child report has been recorded. Keep this reference for follow-up.",
           status: "completed",
           timestamp,
           caseReference: reference,
           recordedReport: true,
           submittedAt: evt.submitted_at,
+          schemaVersion: evt.schema_version,
         });
       } else if (evt.type === "error" && (evt.message || evt.content)) {
         newTurns.push({
@@ -200,10 +206,10 @@ export function ChatInterface({ seedMessage, scenario, onBack }: ChatInterfacePr
           turn.id === turnId ? { ...turn, formDataSubmitted: true } : turn
         ));
       }
-      if (formData.confirm_found_report === true && events.some((event) => event.type === "submission_complete")) {
+      if ((formData.confirm_found_report === true || formData.confirm_report_only === true) && events.some((event) => event.type === "submission_complete")) {
         setMessages((current) => current.map((turn) => ({ ...turn, requiresConfirmation: false })));
       }
-      if (formData.cancel_found_report === true) {
+      if (formData.cancel_found_report === true || formData.cancel_report_only === true) {
         setMessages((current) => current.map((turn) => ({ ...turn, requiresConfirmation: false, formFields: undefined })));
       }
     } catch (requestError) {
@@ -243,7 +249,7 @@ export function ChatInterface({ seedMessage, scenario, onBack }: ChatInterfacePr
     setIsProcessing(true);
     setError(null);
     try {
-      const events = await sendFormResponse({ new_found_report: true });
+      const events = await sendFormResponse(scenario === "found" ? { new_found_report: true } : { new_report_only: true });
       const failedEvent = events.find((event) => event.type === "error");
       if (failedEvent) throw new Error(failedEvent.message || "Could not start a new report.");
       setMessages([]);
@@ -257,13 +263,19 @@ export function ChatInterface({ seedMessage, scenario, onBack }: ChatInterfacePr
 
   async function handleSkip(field: string, turnId: string) {
     if (isProcessing) return;
-    const allowed = ["age", "clothing", "current_circumstances", "identifying_features"];
+    const allowed = scenario === "found"
+      ? ["age", "clothing", "current_circumstances", "identifying_features"]
+      : scenario === "search"
+        ? ["age", "clothing", "identifying_features", "last_seen_time_description"]
+        : ["identifying_features", "child_age"];
     if (!allowed.includes(field)) return;
     setIsProcessing(true);
     setError(null);
     try {
       const statusField = field === "age" ? "approx_age" : field;
-      const events = await sendFormResponse({ _field_statuses: { [statusField]: "unknown" } });
+      const events = await sendFormResponse(scenario === "found"
+        ? { _field_statuses: { [statusField]: "unknown" } }
+        : { _report_only_skip: field, draft_id: activeDraftId });
       const failedEvent = events.find((event) => event.type === "error");
       if (failedEvent) throw new Error(failedEvent.message || "Could not skip this detail.");
       setMessages((current) => [...current.map((turn) =>
@@ -282,7 +294,9 @@ export function ChatInterface({ seedMessage, scenario, onBack }: ChatInterfacePr
     setIsProcessing(true);
     setError(null);
     try {
-      const events = await sendFormResponse({ cancel_found_report: true, draft_id: draftId });
+      const events = await sendFormResponse(scenario === "found"
+        ? { cancel_found_report: true, draft_id: draftId }
+        : { cancel_report_only: true, draft_id: draftId });
       const failedEvent = events.find((event) => event.type === "error");
       if (failedEvent) throw new Error(failedEvent.message || "Could not clear this draft.");
       setMessages([]);
@@ -314,7 +328,7 @@ export function ChatInterface({ seedMessage, scenario, onBack }: ChatInterfacePr
               {scenarioMeta.label}
             </span>
           )}
-          {scenario === "found" && activeDraftId && !hasRecordedReport && (
+          {activeDraftId && !hasRecordedReport && (
             <button type="button" className="agent-back-btn" onClick={() => void handleClearDraft(activeDraftId)} disabled={isProcessing}>
               Clear draft
             </button>
@@ -333,8 +347,19 @@ export function ChatInterface({ seedMessage, scenario, onBack }: ChatInterfacePr
         </div>
       )}
 
-      {scenario === "found" && (
+      {(scenario === "found" || scenario === "search") && (
         <aside className="found-child-safety" aria-label="Immediate safety guidance">
+          {scenario === "search" ? (
+            <>
+              <p><strong>If the child may be in danger, call Karachi police at 15 now.</strong> For rescue, call 1122.</p>
+              <div className="found-child-call-actions" aria-label="Karachi help numbers">
+                <a href="tel:15" onClick={noteCallOpened}>Call police · 15</a>
+                <a href="tel:1122" onClick={noteCallOpened}>Call rescue · 1122</a>
+              </div>
+              <p>Wayfind does not contact authorities or search for a child when you record a report.</p>
+              {showCallReturn && <p role="status">Your draft is still open. Continue here when it is safe.</p>}
+            </>
+          ) : <>
           <strong>In Karachi, call for help before finishing this report.</strong>
           <p>If the child is in danger or seriously hurt, move to safety and call now.</p>
           <div className="found-child-call-actions" aria-label="Karachi help numbers">
@@ -349,6 +374,7 @@ export function ChatInterface({ seedMessage, scenario, onBack }: ChatInterfacePr
           ) : (
             <p>Wayfind does not make calls or contact authorities. Your draft stays here while you open the phone app.</p>
           )}
+          </>}
         </aside>
       )}
 
@@ -358,11 +384,14 @@ export function ChatInterface({ seedMessage, scenario, onBack }: ChatInterfacePr
             messages={messages}
             onFormSubmit={handleFormSubmit}
             onImageUpload={handleImageUpload}
-            onConfirm={(draftId) => handleFormSubmit({ confirm_found_report: true, draft_id: draftId }).catch(() => {})}
+            onConfirm={(draftId) => handleFormSubmit(scenario === "found"
+              ? { confirm_found_report: true, draft_id: draftId }
+              : { confirm_report_only: true, draft_id: draftId }).catch(() => {})}
             onCancel={handleClearDraft}
             onSkip={handleSkip}
             onStartAnother={handleNewReport}
             isProcessing={isProcessing}
+            scenario={scenario}
           />
         ) : (
           <div className="agent-empty-space" aria-hidden="true" />

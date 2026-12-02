@@ -6,6 +6,17 @@ description: >
 
 # Wayfind Client Context — Detailed Reference
 
+## Report-only journey UI, gated
+
+The two formerly disabled cards can open separate English seeded conversations
+when `NEXT_PUBLIC_ENABLE_REPORT_ONLY_INTAKES=true` at build time. The flag
+defaults off during implementation. The chat recognizes new report-only
+confirmation, skip, cancel, new report and receipt events. A scenario switch
+clears the prior session token to prevent restoring an unrelated draft. The
+new paths record information only; search, identity verification and automatic
+authority contact remain unavailable. Activate the frontend and agent flags
+together after synthetic cross-service verification.
+
 ## Temporary Render deployment
 
 The agent repository's Blueprint connects four Docker services. The frontend

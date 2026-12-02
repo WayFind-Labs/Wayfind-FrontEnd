@@ -8,6 +8,7 @@ import { InlineCaseReviewCard } from "./InlineCaseReviewCard";
 import { InlineRecordedCaseCard } from "./InlineRecordedCaseCard";
 
 interface MessageListProps {
+  scenario?: "found" | "search" | "register";
   messages: ConversationTurn[];
   onFormSubmit?: (formData: Record<string, unknown>, turnId: string) => Promise<void>;
   onImageUpload?: (mediaId: string) => Promise<void>;
@@ -19,6 +20,7 @@ interface MessageListProps {
 }
 
 export function MessageList({
+  scenario,
   messages,
   onFormSubmit,
   onImageUpload,
@@ -72,7 +74,7 @@ export function MessageList({
               />
             )}
             {message.recordedReport && message.caseReference && (
-              <InlineRecordedCaseCard caseReference={message.caseReference} submittedAt={message.submittedAt} onStartAnother={onStartAnother} isProcessing={isProcessing} />
+              <InlineRecordedCaseCard caseReference={message.caseReference} submittedAt={message.submittedAt} onStartAnother={onStartAnother} isProcessing={isProcessing} schemaVersion={message.schemaVersion} />
             )}
             {message.optionalField && !message.skipped && message.id === latestAgentId && onSkip && (
               <div className="msg-agent-actions">
@@ -84,7 +86,7 @@ export function MessageList({
             {message.requiresConfirmation && message.draftId && onConfirm && (
               <div className="msg-agent-actions">
                 <button type="button" className="btn btn-primary btn-sm" disabled={isProcessing || message.id !== activeConfirmationId} onClick={() => void onConfirm(message.draftId!)}>
-                  Confirm and record report
+                  {scenario === "register" ? "Confirm and register" : "Confirm and record report"}
                 </button>
                 {onCancel && <button type="button" className="btn btn-secondary btn-sm" disabled={isProcessing || message.id !== activeConfirmationId} onClick={() => void onCancel(message.draftId!)}>
                   Clear draft

@@ -1,5 +1,15 @@
 # Wayfind — Shelter & Case-Records PWA
 
+## Report-only journey UI in progress
+
+The missing-child and advance-registration cards are controlled at build time
+by `NEXT_PUBLIC_ENABLE_REPORT_ONLY_INTAKES` (default off). When enabled, they
+open distinct seeded conversations. Review, Skip, Clear draft, and receipt
+actions now understand the report type. The cards must remain off in a
+deployment until the agent's matching `ENABLE_REPORT_ONLY_INTAKES` flag and
+end-to-end submission tests are ready. Neither journey starts a search or
+contacts authorities.
+
 ## Render container
 
 The root `Dockerfile` builds this Next.js app for the four-service Blueprint

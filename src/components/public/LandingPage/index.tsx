@@ -23,6 +23,7 @@ const DEFAULT_REGISTERED_CHILDREN: RegisteredChild[] = [
   { id: "child-demo-1", name: "Zaid Khan", age: 7 },
   { id: "child-demo-2", name: "Amina Khan", age: 4 },
 ];
+const REPORT_ONLY_INTAKES_ENABLED = process.env.NEXT_PUBLIC_ENABLE_REPORT_ONLY_INTAKES === "true";
 
 // ── Icons (inline SVG, no external deps) ─────────────────────────────────────
 
@@ -223,6 +224,14 @@ export function LandingPage({ onSelectScenario }: LandingPageProps) {
     );
   }
 
+  function handleMissingReport() {
+    onSelectScenario("search", "My child is missing. Please help me record a report.");
+  }
+
+  function handleAdvanceRegistration() {
+    onSelectScenario("register", "I want to register my child in advance.");
+  }
+
   return (
     <div className={styles.landing}>
       {/* Hero */}
@@ -237,16 +246,18 @@ export function LandingPage({ onSelectScenario }: LandingPageProps) {
         <p className={`t-label ${styles.heroLabel}`}>Wayfind · Child Safety</p>
 
         <h1 className={styles.heroTitle}>
-          Found a child?<br />We can help.
+          {REPORT_ONLY_INTAKES_ENABLED ? <>Need help with a child?<br />Start here.</> : <>Found a child?<br />We can help.</>}
         </h1>
 
         <p className={styles.heroSubtitle}>
-          Tell us what happened. We&apos;ll guide you through safe next steps and help you record a report.
+          {REPORT_ONLY_INTAKES_ENABLED
+            ? "Choose what you need. Wayfind will guide you through one step at a time."
+            : "Tell us what happened. We’ll guide you through safe next steps and help you record a report."}
         </p>
       </header>
 
       {/* Scenario cards */}
-      <main className={styles.cardGrid} aria-label="Start a found-child report">
+      <main className={styles.cardGrid} aria-label="Choose a Wayfind journey">
         {/* Primary Hero Flow: Found a Child (MVP Core) */}
         <button
           type="button"
@@ -277,15 +288,18 @@ export function LandingPage({ onSelectScenario }: LandingPageProps) {
         <button
           type="button"
           className={`${styles.scenarioCard} ${styles.cardSearch}`}
-          disabled
+          disabled={!REPORT_ONLY_INTAKES_ENABLED}
+          onClick={handleMissingReport}
           id="card-search-child"
           aria-describedby="desc-search"
         >
           <span className={`${styles.cardIcon} ${styles.iconError}`}><IconSearch /></span>
           <div className={styles.cardBody}>
-            <span className="badge badge-secondary">Coming soon</span>
-            <h2 className={styles.cardTitle}>I am looking for my lost child</h2>
-            <p id="desc-search" className={styles.cardDesc}>Missing-child search is planned for a later release.</p>
+            <span className="badge badge-secondary">{REPORT_ONLY_INTAKES_ENABLED ? "Report only" : "Coming soon"}</span>
+            <h2 className={styles.cardTitle}>{REPORT_ONLY_INTAKES_ENABLED ? "Report a missing child" : "I am looking for my lost child"}</h2>
+            <p id="desc-search" className={styles.cardDesc}>{REPORT_ONLY_INTAKES_ENABLED
+              ? "Share what you know, review it, then record a report. Wayfind does not search or contact authorities."
+              : "Missing-child reporting is planned for a later release."}</p>
           </div>
           <span className={styles.cardChevron}><IconArrow /></span>
         </button>
@@ -293,15 +307,18 @@ export function LandingPage({ onSelectScenario }: LandingPageProps) {
         <button
           type="button"
           className={`${styles.scenarioCard} ${styles.cardRegister}`}
-          disabled
+          disabled={!REPORT_ONLY_INTAKES_ENABLED}
+          onClick={handleAdvanceRegistration}
           id="card-register-child"
           aria-describedby="desc-register"
         >
           <span className={`${styles.cardIcon} ${styles.iconAccent}`}><IconChild /></span>
           <div className={styles.cardBody}>
-            <span className="badge badge-secondary">Coming soon</span>
+            <span className="badge badge-secondary">{REPORT_ONLY_INTAKES_ENABLED ? "Report only" : "Coming soon"}</span>
             <h2 className={styles.cardTitle}>Register your child in advance</h2>
-            <p id="desc-register" className={styles.cardDesc}>Advance child registration is planned for a later release.</p>
+            <p id="desc-register" className={styles.cardDesc}>{REPORT_ONLY_INTAKES_ENABLED
+              ? "Record a child profile for later use. This does not verify guardianship or monitor the child."
+              : "Advance child registration is planned for a later release."}</p>
           </div>
           <span className={styles.cardChevron}><IconArrow /></span>
         </button>
@@ -310,7 +327,7 @@ export function LandingPage({ onSelectScenario }: LandingPageProps) {
       {/* Trust note */}
       <footer className={styles.trustNote} aria-label="Privacy notice">
         <span aria-hidden="true">●</span>
-        Wayfind records a found-child report after your confirmation. Contact local authorities directly when help is urgent.
+        Wayfind records information after your confirmation. Contact local authorities directly when help is urgent.
       </footer>
 
       {/* Registered children drawer */}

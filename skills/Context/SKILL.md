@@ -8,6 +8,14 @@ description: >
 
 # Shelter / Wayfind Client Context
 
+## Report-only card preparation — 2 December 2026
+
+`NEXT_PUBLIC_ENABLE_REPORT_ONLY_INTAKES` gates the missing-child reporting and
+advance-registration cards at build time. It defaults off. The shared chat
+renders type-specific review buttons, receipts, Skip and Clear draft actions;
+session scenario changes clear an old scenario token. Do not enable the cards
+until the agent flag and synthetic end-to-end browser evidence are ready.
+
 ## Temporary Render deployment
 
 The Docker frontend uses a same-origin `/api/*` rewrite when

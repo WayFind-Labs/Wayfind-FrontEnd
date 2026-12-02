@@ -4,6 +4,7 @@ import { useState, useCallback } from "react";
 import { LandingPage, Scenario } from "@/components/public/LandingPage";
 import { ChatInterface } from "@/components/public/ChatInterface";
 import { useShell } from "@/components/public/PublicShell/ShellContext";
+import { clearSession } from "@/lib/api/client";
 
 interface ActiveSession {
   scenario: Scenario;
@@ -16,6 +17,9 @@ export default function PublicPage() {
 
   const handleSelectScenario = useCallback(
     (scenario: Scenario, seedMessage: string) => {
+      const previousScenario = sessionStorage.getItem("wayfind_scenario");
+      if (previousScenario && previousScenario !== scenario) clearSession();
+      sessionStorage.setItem("wayfind_scenario", scenario);
       setContentClass("agent-shell");
       setSession({ scenario, seedMessage });
     },

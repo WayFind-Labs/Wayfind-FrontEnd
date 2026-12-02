@@ -21,6 +21,7 @@ export interface ConversationTurn {
   reviewPending?: boolean;
   recordedReport?: boolean;
   submittedAt?: string;
+  schemaVersion?: string;
   requiresConfirmation?: boolean;
   draftId?: string;
   optionalField?: string;
