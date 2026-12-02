@@ -1,14 +1,14 @@
 # Wayfind — Shelter & Case-Records PWA
 
-## Report-only journey UI in progress
+## Report-only journeys
 
 The missing-child and advance-registration cards are controlled at build time
-by `NEXT_PUBLIC_ENABLE_REPORT_ONLY_INTAKES` (default off). When enabled, they
-open distinct seeded conversations. Review, Skip, Clear draft, and receipt
-actions now understand the report type. The cards must remain off in a
-deployment until the agent's matching `ENABLE_REPORT_ONLY_INTAKES` flag and
-end-to-end submission tests are ready. Neither journey starts a search or
-contacts authorities.
+by `NEXT_PUBLIC_ENABLE_REPORT_ONLY_INTAKES` (default off for local development;
+on in the Docker and Render builds). They open distinct seeded conversations.
+Review, Skip, Clear draft, and receipt actions understand the report type.
+Both paths passed synthetic browser submissions against the local agent,
+gateway, Groq, Layerbase, and Neon. Neither journey starts a search, verifies
+guardianship, or contacts authorities.
 
 ## Render container
 
@@ -142,8 +142,8 @@ older confirmation buttons are disabled, and a canceled unrecorded draft is
 cleared from the view. A stale confirmation never records a report.
 Form cards remain editable after HTTP or agent errors; only the latest form
 can be submitted, and the card is marked complete after a successful response.
-The landing page disables missing-child search and proactive registration for
-this focused MVP. Chat and privacy copy state AI processing, sole-admin review
+The landing page offers missing-child reporting and advance registration when
+the report-only build flag is enabled. Chat and privacy copy state AI processing, sole-admin review
 and retention without claiming automatic authority notification or encryption.
 The report receipt shows the committed timestamp, Wayfind reference, copy
 feedback/fallback and direct-authority guidance.
@@ -180,8 +180,8 @@ The found-child prototype is scoped to Karachi. The safety callout offers
 child-rights help. Calling comes before finishing the report. A clicked link
 opens the device phone app and leaves the draft available; the return prompt
 does not claim that the call connected or that Wayfind contacted anyone.
-The prototype landing page keeps found-child reporting active and shows
-missing-child search and advance registration as disabled “Coming soon” cards. Shelter
+The prototype landing page keeps found-child reporting active; Docker builds
+also enable missing-child reporting and advance registration. Shelter
 dashboard routes return 404 until the later admin experience is designed.
 Returning to the landing page no longer clears the session token; selecting
 the found-child flow restores the server-owned draft or receipt when available.

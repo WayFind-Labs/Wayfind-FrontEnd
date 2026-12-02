@@ -2,13 +2,16 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = { title: "FAQ" };
 
+const reportOnlyEnabled = process.env.NEXT_PUBLIC_ENABLE_REPORT_ONLY_INTAKES === "true";
+
 const questions = [
-  ["What can I ask Wayfind?", "This MVP helps you record details when you find an unaccompanied child and gives immediate safety guidance. Missing-child search and child registration are not available yet."],
-  ["What is a Wayfind shelter?", "A Wayfind shelter is an authorized child-care or child-intake location where a child can be safely brought or information can be submitted to trained staff. Wayfind is not a general housing or local-assistance directory."],
-  ["Can Wayfind confirm a match?", "No. Public users will not receive an unverified identity match. Any potential match must be reviewed through the appropriate child-protection process."],
-  ["What should I do in an emergency?", "Contact local emergency services or a trusted child-protection authority immediately. Wayfind does not replace emergency response."],
-  ["How is my message handled?", "Your message is processed by Wayfind and its configured AI provider. A report is stored only after you review and confirm it. The MVP administrator is the sole reviewer, but reports are checked irregularly with no guaranteed response time."],
-  ["Which languages can I use?", "The conversational MVP supports English. Urdu and Roman Urdu support are planned for a later release."],
+  ["What can I ask Wayfind?", reportOnlyEnabled
+    ? "Wayfind gives found-child safety guidance and helps record found-child, missing-child, and advance-registration details after your review. It does not search for children, confirm matches, or contact authorities."
+    : "This prototype helps you record details when you find an unaccompanied child and gives immediate safety guidance. Missing-child reporting and advance registration are coming later."],
+  ["Can Wayfind confirm a match?", "No. Wayfind does not currently search records or confirm identity. Any future match must be reviewed through an appropriate child-protection process."],
+  ["What should I do in an emergency?", "In Karachi, call police at 15 or rescue at 1122. Outside Karachi, call the appropriate local emergency service. Wayfind does not dispatch help."],
+  ["How is my message handled?", "Your message is processed by Wayfind and its configured AI provider. A report is stored only after you review and confirm it. The administrator reviews records irregularly, with no guaranteed response time."],
+  ["Which languages can I use?", "The conversation supports English. Urdu and Roman Urdu are planned for a later release."],
 ];
 
 export default function FaqPage() {

@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 export default function HelpPage() {
   return (
     <section className="info-page" aria-labelledby="help-title">
-      <div className="info-page-header"><p className="t-label">Wayfind information</p><h1 id="help-title" className="t-page">Help and guidance</h1><p className="t-body t-muted">Learn how Wayfind can help with found-child intake and missing-child searches.</p></div>
+      <div className="info-page-header"><p className="t-label">Wayfind information</p><h1 id="help-title" className="t-page">Help and guidance</h1><p className="t-body t-muted">Learn how Wayfind guides and records child-safety reports.</p></div>
       <div className="info-link-list">
         <Link href="/faq" className="info-link"><span><strong>Frequently asked questions</strong><small>How the assistant, shelters, and reports work</small></span><span aria-hidden="true">&#8594;</span></Link>
         <Link href="/contact" className="info-link"><span><strong>Contact us</strong><small>Email the administrator about a report or data request</small></span><span aria-hidden="true">&#8594;</span></Link>

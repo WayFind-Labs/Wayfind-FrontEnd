@@ -10,7 +10,7 @@ description: >
 
 The two formerly disabled cards can open separate English seeded conversations
 when `NEXT_PUBLIC_ENABLE_REPORT_ONLY_INTAKES=true` at build time. The flag
-defaults off during implementation. The chat recognizes new report-only
+defaults off locally and is on in Docker and Render builds. The chat recognizes new report-only
 confirmation, skip, cancel, new report and receipt events. A scenario switch
 clears the prior session token to prevent restoring an unrelated draft. The
 new paths record information only; search, identity verification and automatic
@@ -41,9 +41,9 @@ Wayfind provides a fast, accessible, trauma-informed interface for child safety,
 | Route / Flow | User Role | Workflow & Guidance |
 |---|---|---|
 | **Landing Page** (`/`) | Public / Guardian / Finder | Single home entry displaying the 3 primary scenario cards: Register Child, Looking for Lost Child, and Found a Lost Child. |
-| **1. Child Registration Flow** | Guardian | Future; disabled Coming soon card in the prototype. |
+| **1. Child Registration Flow** | Guardian | Report-only advance registration behind the build flag; no identity verification or search. |
 | **2. Found a Lost Child Flow** | Finder | Active Karachi prototype with safety guidance, call options, progressive intake and report receipt. |
-| **3. Looking for Lost Child Flow** | Guardian / Public | Future; disabled Coming soon card in the prototype. |
+| **3. Looking for Lost Child Flow** | Guardian / Public | Missing-child reporting behind the build flag; no search or matching. |
 | `/guardian/dashboard` | Guardian | Manage registered children profiles and quick-trigger emergency search. |
 | `/shelter/cases` (`/admin/review`) | Staff | Human-in-the-loop candidate match verification queue. |
 
@@ -131,8 +131,8 @@ name and phone asked before review. Contact stays in the private draft and
 never appears in the receipt. The safety callout is action-first; message
 paragraphs have space for scanning. A transient 503 on session creation gets
 one bounded retry and an explicit failure if the service stays unavailable.
-The found-child card is active; two disabled “Coming soon” cards remain for
-search and advance registration. Direct shelter
+The found-child card is active; two report-only cards are enabled in Docker
+builds. Search and matching remain unavailable. Direct shelter
 pages return 404. Back and re-entry retain the session for snapshot restore.
 The empty chat omits deferred search/shelter prompt examples and does not add
 duplicate advice after a service error.

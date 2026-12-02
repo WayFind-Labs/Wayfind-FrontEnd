@@ -8,13 +8,14 @@ description: >
 
 # Shelter / Wayfind Client Context
 
-## Report-only card preparation — 2 December 2026
+## Report-only journeys — 2 December 2026
 
 `NEXT_PUBLIC_ENABLE_REPORT_ONLY_INTAKES` gates the missing-child reporting and
-advance-registration cards at build time. It defaults off. The shared chat
+advance-registration cards at build time. It defaults off locally and is on in
+the Docker and Render builds after synthetic browser submissions passed. The shared chat
 renders type-specific review buttons, receipts, Skip and Clear draft actions;
-session scenario changes clear an old scenario token. Do not enable the cards
-until the agent flag and synthetic end-to-end browser evidence are ready.
+session scenario changes clear an old scenario token. The agent's matching
+`ENABLE_REPORT_ONLY_INTAKES` flag is on in the deployment configs.
 
 ## Temporary Render deployment
 
@@ -95,8 +96,8 @@ Rescue 1122, and child-rights help 1121 before report completion. Clicking a
 link opens the device phone handler; it cannot prove a call connected. The
 draft stays available and a return prompt invites the finder to continue.
 Session creation retries one transient 503; persistent failure is shown.
-The prototype landing keeps the found-child flow active and displays search
-and advance registration as disabled “Coming soon” cards. Shelter dashboard
+The prototype landing keeps the found-child flow active and enables two
+report-only cards in Docker builds. Search and matching remain unavailable. Shelter dashboard
 routes return 404. The back/re-entry path keeps the session token so the
 authenticated snapshot can restore the draft or receipt.
 The prototype chat shows no deferred search/shelter examples and renders one
