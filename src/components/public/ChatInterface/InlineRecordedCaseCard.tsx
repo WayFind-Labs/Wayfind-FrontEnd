@@ -1,5 +1,8 @@
 "use client";
 import { useState } from "react";
+import { PrivateImageUpload } from "./PrivateImageUpload";
+
+const privateMediaEnabled = process.env.NEXT_PUBLIC_ENABLE_PRIVATE_MEDIA_UPLOADS === "true";
 
 interface InlineRecordedCaseCardProps { caseReference: string; submittedAt?: string; onStartAnother?: () => Promise<void>; isProcessing?: boolean; schemaVersion?: string }
 
@@ -53,6 +56,7 @@ export function InlineRecordedCaseCard({ caseReference, submittedAt, onStartAnot
       </div>
       {onStartAnother && <p>Starting another {isRegistration ? "registration" : "report"} keeps this record saved.</p>}
       {copyFailed && <p role="alert">Copy unavailable. Select the reference above to copy it manually.</p>}
+      {privateMediaEnabled && <PrivateImageUpload />}
     </div>
   );
 }

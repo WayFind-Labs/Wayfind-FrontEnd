@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = { title: "Privacy notice" };
 
 const reportOnlyEnabled = process.env.NEXT_PUBLIC_ENABLE_REPORT_ONLY_INTAKES === "true";
+const privateMediaEnabled = process.env.NEXT_PUBLIC_ENABLE_PRIVATE_MEDIA_UPLOADS === "true";
 
 export default function PrivacyPage() {
   return (
@@ -10,7 +11,7 @@ export default function PrivacyPage() {
       <div className="info-page-header">
         <p className="t-label">Your information</p>
         <h1 id="privacy-title" className="t-page">Privacy notice</h1>
-        <p className="t-small">Updated December 2, 2026</p>
+        <p className="t-small">Updated December 3, 2026</p>
       </div>
       <div className="legal-copy">
         <h2>What is processed</h2>
@@ -20,7 +21,11 @@ export default function PrivacyPage() {
         <h2>How long it is kept</h2>
         <p>A found-child report remains until the administrator confirms relocation or reunion. The child details are then removed, while a closure reference, outcome, and time remain.</p>
         {reportOnlyEnabled && <p>Missing-child reports and advance registrations have no automatic expiry in this prototype. Contact us to ask for a record to be reviewed or removed. A registration does not verify guardianship or activate a search.</p>}
-        <p>Conversation recording and photo upload are outside this prototype.</p>
+        {privateMediaEnabled ? (
+          <p>Optional face and finger photos can be added after a report is recorded. The image is re-encoded to remove source metadata, encrypted before private object storage, and linked to the report. A finger photo is not a verified fingerprint scan. Images are not used for matching yet. Contact us with the report reference to request deletion.</p>
+        ) : (
+          <p>Conversation recording and photo upload are outside this prototype.</p>
+        )}
         <h2>Your choices</h2>
         <p>You can correct details before confirming. For a record question, complaint, or data request, email <a href="mailto:contact@wayfind.com">contact@wayfind.com</a> with your Wayfind reference if available. Avoid emailing photos or unnecessary child details.</p>
       </div>

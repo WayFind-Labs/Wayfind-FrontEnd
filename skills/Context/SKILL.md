@@ -8,6 +8,15 @@ description: >
 
 # Shelter / Wayfind Client Context
 
+## Optional private image UI — 3 December 2026
+
+`NEXT_PUBLIC_ENABLE_PRIVATE_MEDIA_UPLOADS` defaults false. When enabled, the
+saved report card offers a face or finger photo input and explicit privacy
+acknowledgement. `uploadPrivateImage` sends raw bytes to the report-bound
+gateway route and shows success only after an encrypted storage receipt.
+No matching or verified fingerprint claim is made. The deployment flag stays
+off until private storage, deletion controls and end-to-end tests are ready.
+
 ## Report-only journeys — 2 December 2026
 
 `NEXT_PUBLIC_ENABLE_REPORT_ONLY_INTAKES` gates the missing-child reporting and

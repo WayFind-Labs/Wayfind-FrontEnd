@@ -202,6 +202,41 @@ export async function uploadImage(file: File): Promise<{ mediaId: string }> {
   return { mediaId: data.media_id };
 }
 
+/** Store a confirmed report's optional image through the private encrypted path. */
+export async function uploadPrivateImage(file: File, imageKind: "face" | "finger"): Promise<{ assetId: string }> {
+  const session = getCachedSession();
+  if (!session) throw new Error("Your report session has expired. Keep your reference and contact Wayfind for help.");
+  if (!["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 10 * 1024 * 1024) {
+    throw new Error("Choose a JPEG, PNG, or WebP image smaller than 10 MB.");
+  }
+  const response = await fetch(
+    `${getBackendBaseUrl()}/api/sessions/${session.sessionId}/private/images?image_kind=${imageKind}`,
+    {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${session.token}`,
+        "Content-Type": file.type,
+        "X-Privacy-Acknowledged": "true",
+      },
+      body: file,
+    }
+  );
+  if (!response.ok) {
+    if ([401, 403, 410].includes(response.status)) {
+      clearSession();
+      throw new Error("Your report session has expired. Keep your reference and contact Wayfind for help.");
+    }
+    throw new Error(response.status === 503
+      ? "Private image storage is temporarily unavailable. Your report is still saved."
+      : "The image could not be stored. Check the file and try again.");
+  }
+  const data = (await response.json()) as { asset_id: string; status: string };
+  if (!data.asset_id || data.status !== "stored_encrypted") {
+    throw new Error("The image store did not confirm a saved image.");
+  }
+  return { assetId: data.asset_id };
+}
+
 /**
  * Send structured form response data to the backend agent.
  */

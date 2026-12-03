@@ -6,6 +6,15 @@ description: >
 
 # Wayfind Client Context — Detailed Reference
 
+## Optional image upload, disabled
+
+The report receipt can display `PrivateImageUpload` behind
+`NEXT_PUBLIC_ENABLE_PRIVATE_MEDIA_UPLOADS=true`. The upload is optional,
+requires explicit acknowledgement, and sends raw JPEG/PNG/WebP bytes through
+the existing session to encrypted private storage. The current deployment
+does not enable the flag; no biometric match or fingerprint verification is
+claimed.
+
 ## Report-only journey UI, gated
 
 The two formerly disabled cards can open separate English seeded conversations

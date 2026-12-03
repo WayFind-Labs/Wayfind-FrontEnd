@@ -1180,6 +1180,13 @@ button, input, select, textarea {
 .found-child-call-actions a { display: inline-flex; align-items: center; min-height: 44px; padding: 0.5rem 0.75rem; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--surface); color: var(--teal); text-decoration: none; }
 .found-child-call-actions a:hover, .found-child-call-actions a:focus-visible { border-color: var(--teal); background: var(--teal-tint); text-decoration: underline; }
 .inline-recorded-case-card { margin-top: 0.75rem; }
+.private-image-upload { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+.private-image-upload h3 { margin: 0 0 0.5rem; font-size: 1rem; }
+.private-image-upload form { display: grid; gap: 0.5rem; margin-top: 0.75rem; }
+.private-image-upload select, .private-image-upload input[type="file"] { width: 100%; max-width: 26rem; padding: 0.6rem; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--surface); color: inherit; }
+.private-image-upload .private-image-acknowledgement { display: flex; gap: 0.6rem; align-items: flex-start; max-width: 36rem; }
+.private-image-upload .private-image-acknowledgement input { margin-top: 0.25rem; }
+.private-image-upload button { justify-self: start; }
 .agent-back-btn {
   display: inline-flex;
   align-items: center;

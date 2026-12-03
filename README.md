@@ -10,6 +10,16 @@ Both paths passed synthetic browser submissions against the local agent,
 gateway, Groq, Layerbase, and Neon. Neither journey starts a search, verifies
 guardianship, or contacts authorities.
 
+## Optional private image UI (disabled)
+
+`NEXT_PUBLIC_ENABLE_PRIVATE_MEDIA_UPLOADS` defaults off. When explicitly
+enabled after the gateway's matching private S3 and encryption configuration
+is ready, each recorded report receipt offers an optional face or finger image
+upload with an acknowledgement. It sends bounded raw image bytes to the
+report-bound gateway route; success appears only after encrypted private
+storage is confirmed. No biometric matching or fingerprint verification is
+active.
+
 ## Render container
 
 The root `Dockerfile` builds this Next.js app for the four-service Blueprint
