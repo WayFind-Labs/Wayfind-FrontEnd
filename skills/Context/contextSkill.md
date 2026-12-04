@@ -14,6 +14,10 @@ requires explicit acknowledgement, and sends raw JPEG/PNG/WebP bytes through
 the existing session to encrypted private storage. The current deployment
 does not enable the flag; no biometric match or fingerprint verification is
 claimed.
+The optional privacy notice uses short paragraphs for image storage, face
+comparison, finger evidence and active deletion. The legacy photo card avoids
+unverified analysis or accuracy claims. Conversation recording remains outside
+the prototype regardless of the photo feature flag.
 
 ## Report-only journey UI, gated
 

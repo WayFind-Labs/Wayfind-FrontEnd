@@ -50,7 +50,7 @@ export function InlineImageUploadCard({ onImageUploaded }: InlineImageUploadCard
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" width="18" height="18">
             <polyline points="20 6 9 17 4 12" />
           </svg>
-          <span>Photo attached and analyzed</span>
+          <span>Photo attached</span>
         </div>
       </div>
     );
@@ -64,8 +64,8 @@ export function InlineImageUploadCard({ onImageUploaded }: InlineImageUploadCard
           <circle cx="12" cy="13" r="4" />
         </svg>
         <div>
-          <p className="inline-image-title">Attach Photo for Matching</p>
-          <span className="inline-image-sub">A clear photo significantly improves match accuracy</span>
+          <p className="inline-image-title">Attach an optional photo</p>
+          <span className="inline-image-sub">A reviewer may use it as a clue. Wayfind has not confirmed a match.</span>
         </div>
       </div>
 
@@ -95,7 +95,7 @@ export function InlineImageUploadCard({ onImageUploaded }: InlineImageUploadCard
       >
         {isUploading ? (
           <>
-            <span className="processing-dot" /> Uploading & scanning photo...
+            <span className="processing-dot" /> Uploading photo…
           </>
         ) : (
           <>

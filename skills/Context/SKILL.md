@@ -16,6 +16,10 @@ acknowledgement. `uploadPrivateImage` sends raw bytes to the report-bound
 gateway route and shows success only after an encrypted storage receipt.
 No matching or verified fingerprint claim is made. The deployment flag stays
 off until private storage, deletion controls and end-to-end tests are ready.
+The gated privacy notice and image card state that photos are encrypted and
+private, face comparison is only a human-review signal, finger photos are not
+matched, and active image storage ends with case closure. Legacy upload copy
+does not claim that a photo was analyzed or improved match accuracy.
 
 ## Report-only journeys — 2 December 2026
 

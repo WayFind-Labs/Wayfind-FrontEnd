@@ -19,6 +19,10 @@ upload with an acknowledgement. It sends bounded raw image bytes to the
 report-bound gateway route; success appears only after encrypted private
 storage is confirmed. No biometric matching or fingerprint verification is
 active.
+The gated privacy notice explains private encrypted storage, possible face
+comparison signals for human review, finger photos as evidence only, and
+removal from active storage on closure. The optional upload card mirrors those
+limits. Legacy photo copy no longer claims analysis or improved accuracy.
 
 ## Render container
 

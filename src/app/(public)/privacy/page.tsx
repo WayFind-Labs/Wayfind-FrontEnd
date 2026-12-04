@@ -11,7 +11,7 @@ export default function PrivacyPage() {
       <div className="info-page-header">
         <p className="t-label">Your information</p>
         <h1 id="privacy-title" className="t-page">Privacy notice</h1>
-        <p className="t-small">Updated December 3, 2026</p>
+        <p className="t-small">Updated December 4, 2026</p>
       </div>
       <div className="legal-copy">
         <h2>What is processed</h2>
@@ -22,10 +22,15 @@ export default function PrivacyPage() {
         <p>A found-child report remains until the administrator confirms relocation or reunion. The child details are then removed, while a closure reference, outcome, and time remain.</p>
         {reportOnlyEnabled && <p>Missing-child reports and advance registrations have no automatic expiry in this prototype. Contact us to ask for a record to be reviewed or removed. A registration does not verify guardianship or activate a search.</p>}
         {privateMediaEnabled ? (
-          <p>Optional face and finger photos can be added after a report is recorded. The image is re-encoded to remove source metadata, encrypted before private object storage, and linked to the report. A finger photo is not a verified fingerprint scan. Images are not used for matching yet. Contact us with the report reference to request deletion.</p>
+          <>
+            <p>You may add a face or finger photo after recording a report. Wayfind removes source metadata, encrypts the image, and stores it privately with the report. The administrator may review it.</p>
+            <p>A face photo may produce a comparison signal for human review. This does not verify identity. A finger photo is private evidence; Wayfind does not match fingerprints.</p>
+            <p>Wayfind removes images from active storage when the case closes or the registration is withdrawn. Contact us with the report reference to request earlier deletion.</p>
+          </>
         ) : (
-          <p>Conversation recording and photo upload are outside this prototype.</p>
+          <p>Photo upload is not available in this prototype.</p>
         )}
+        <p>Wayfind does not record or transcribe conversations in this prototype.</p>
         <h2>Your choices</h2>
         <p>You can correct details before confirming. For a record question, complaint, or data request, email <a href="mailto:contact@wayfind.com">contact@wayfind.com</a> with your Wayfind reference if available. Avoid emailing photos or unnecessary child details.</p>
       </div>

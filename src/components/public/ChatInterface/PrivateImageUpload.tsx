@@ -31,7 +31,8 @@ export function PrivateImageUpload() {
   return (
     <section className="private-image-upload" aria-label="Optional private child image">
       <h3>Add an optional child image</h3>
-      <p>Only add an image needed for this report. It will be encrypted before private storage. Wayfind has not made an identity match.</p>
+      <p>Only add an image needed for this report. Wayfind removes source metadata and encrypts the image before private storage.</p>
+      <p>The administrator may review it. A face comparison is only a signal, never proof of identity.</p>
       {stored && <p role="status">Image stored privately with this report. You may add another image.</p>}
       <form onSubmit={(event) => void submit(event)}>
         <label htmlFor="private-image-kind">Image type</label>
@@ -39,12 +40,12 @@ export function PrivateImageUpload() {
           <option value="face">Face photo</option>
           <option value="finger">Finger photo</option>
         </select>
-        <p>A finger photo is not a verified fingerprint scan.</p>
+        <p>A finger photo is stored as evidence. Wayfind does not match fingerprints.</p>
         <label htmlFor="private-image-file">Choose an image</label>
         <input id="private-image-file" type="file" accept="image/jpeg,image/png,image/webp" onChange={(event) => setFile(event.target.files?.[0] ?? null)} />
         <label className="private-image-acknowledgement">
           <input type="checkbox" checked={acknowledged} onChange={(event) => setAcknowledged(event.target.checked)} />
-          I understand this image will be stored privately with this report. I am sharing it for child-safety case work.
+          I understand this image will be encrypted and stored privately with this report for child safety case work.
         </label>
         <button type="submit" className="btn btn-secondary btn-sm" disabled={!file || !acknowledged || busy}>
           {busy ? "Storing image…" : "Store image privately"}
