@@ -6,6 +6,12 @@ description: >
 
 # Wayfind Client Context — Detailed Reference
 
+## Bundled fonts
+
+The root layout imports Fontsource Public Sans Variable and the 400/500 Latin
+weights of IBM Plex Mono. The CSS font tokens keep the existing design names;
+the build has no Google Fonts download step.
+
 ## Optional image upload, disabled
 
 The report receipt can display `PrivateImageUpload` behind

@@ -68,7 +68,7 @@ Designed for high-density, multi-panel operational workflows for shelter staff a
 The complete design system instructions, tokens, and UX rules reside in:
 - [`skills/design/SKILL.md`](./skills/design/SKILL.md)
 
-Tokens are defined as CSS variables in `src/app/globals.css`. Typography is configured with `Public Sans` (UI/body) and `IBM Plex Mono` (data/records) via `next/font/google`.
+Tokens are defined as CSS variables in `src/app/globals.css`. Typography uses locally bundled `Public Sans` (UI/body) and `IBM Plex Mono` (data/records) from Fontsource packages. The Docker build does not fetch fonts from Google.
 
 ---
 

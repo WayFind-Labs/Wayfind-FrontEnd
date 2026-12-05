@@ -1,21 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { Public_Sans, IBM_Plex_Mono } from "next/font/google";
+import "@fontsource-variable/public-sans/wght.css";
+import "@fontsource/ibm-plex-mono/latin-400.css";
+import "@fontsource/ibm-plex-mono/latin-500.css";
 import { PwaRegister } from "@/components/shared/PwaRegister";
 import "./globals.css";
-
-const publicSans = Public_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-public-sans",
-  display: "swap",
-});
-
-const ibmPlexMono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-plex-mono",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   title: {
@@ -55,7 +43,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${publicSans.variable} ${ibmPlexMono.variable}`}>
+    <html lang="en">
       <body>
         <PwaRegister />
         {children}

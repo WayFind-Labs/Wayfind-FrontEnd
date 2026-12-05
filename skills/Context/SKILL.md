@@ -8,6 +8,12 @@ description: >
 
 # Shelter / Wayfind Client Context
 
+## Bundled fonts — 5 December 2026
+
+The root layout imports Fontsource Public Sans and IBM Plex Mono CSS. Their
+font files ship through npm and are served locally, so Next.js builds do not
+fetch Google Fonts. `globals.css` retains the existing font token names.
+
 ## Optional private image UI — 3 December 2026
 
 `NEXT_PUBLIC_ENABLE_PRIVATE_MEDIA_UPLOADS` defaults false. When enabled, the

@@ -48,6 +48,8 @@
   --radius-lg: 16px;
 
   /* Typography */
+  --font-public-sans: "Public Sans Variable";
+  --font-plex-mono: "IBM Plex Mono";
   --font-sans: var(--font-public-sans), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: var(--font-plex-mono), Menlo, Monaco, Consolas, "Liberation Mono", monospace;
 }
