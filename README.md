@@ -10,17 +10,21 @@ Both paths passed synthetic browser submissions against the local agent,
 gateway, Groq, Layerbase, and Neon. Neither journey starts a search, verifies
 guardianship, or contacts authorities.
 
-## Optional private image UI (disabled)
+## Optional private three-photo UI (opt-in)
 
 `NEXT_PUBLIC_ENABLE_PRIVATE_MEDIA_UPLOADS` defaults off. When explicitly
-enabled after the gateway's matching private S3 and encryption configuration
-is ready, each recorded report receipt offers an optional face or finger image
-upload with an acknowledgement. It sends bounded raw image bytes to the
+enabled after the gateway's private S3 and encryption configuration
+is ready, each recorded report receipt offers one face, one left-hand, and one
+right-hand photo slot with an acknowledgement. The in-page camera shows a
+framing guide; a file picker remains available if camera access fails. The
+receipt reloads filled slots from the gateway after refresh. It sends bounded raw image bytes to the
 report-bound gateway route; success appears only after encrypted private
 storage is confirmed. No biometric matching or fingerprint verification is
 active.
-The gated privacy notice explains private encrypted storage, possible face
-comparison signals for human review, finger photos as evidence only, and
+The Karachi safety notice for found and missing reports is inside the chat
+scroll area. It starts above the conversation and scrolls away with earlier
+messages while the composer stays available below.
+The gated privacy notice explains private encrypted storage, photo evidence only, and
 removal from active storage on closure. The optional upload card mirrors those
 limits. Legacy photo copy no longer claims analysis or improved accuracy.
 

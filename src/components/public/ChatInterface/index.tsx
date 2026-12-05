@@ -312,6 +312,37 @@ export function ChatInterface({ seedMessage, scenario, onBack }: ChatInterfacePr
   const activeDraftId = [...messages].reverse().find((message) => message.draftId)?.draftId;
   const hasRecordedReport = messages.some((message) => message.recordedReport);
 
+  const safetyNotice = (scenario === "found" || scenario === "search") ? (
+    <aside className="found-child-safety" aria-label="Immediate safety guidance">
+      {scenario === "search" ? (
+        <>
+          <p><strong>If the child may be in danger, call Karachi police at 15 now.</strong> For rescue, call 1122.</p>
+          <div className="found-child-call-actions" aria-label="Karachi help numbers">
+            <a href="tel:15" onClick={noteCallOpened}>Call police · 15</a>
+            <a href="tel:1122" onClick={noteCallOpened}>Call rescue · 1122</a>
+          </div>
+          <p>Wayfind does not contact authorities or search for a child when you record a report.</p>
+          {showCallReturn && <p role="status">Your draft is still open. Continue here when it is safe.</p>}
+        </>
+      ) : <>
+        <strong>In Karachi, call for help before finishing this report.</strong>
+        <p>If the child is in danger or seriously hurt, move to safety and call now.</p>
+        <div className="found-child-call-actions" aria-label="Karachi help numbers">
+          <a href="tel:15" onClick={noteCallOpened}>Call police · 15</a>
+          <a href="tel:1122" onClick={noteCallOpened}>Call rescue · 1122</a>
+          <a href="tel:1121" onClick={noteCallOpened}>Child-rights help · 1121</a>
+        </div>
+        <p>Outside Karachi? Call your local emergency service instead.</p>
+        <p>Stay with the child in a visible public place. Do not take them home or share their photo or location online.</p>
+        {showCallReturn ? (
+          <p role="status">When you return from the phone app, continue your report here. Your draft is still open. Wayfind cannot tell whether the call connected.</p>
+        ) : (
+          <p>Wayfind does not make calls or contact authorities. Your draft stays here while you open the phone app.</p>
+        )}
+      </>}
+    </aside>
+  ) : null;
+
   return (
     <section className={`agent-workspace${messages.length > 0 ? " has-messages" : ""}`} aria-labelledby="agent-title">
       {/* Back button + scenario pill when seeded from landing page */}
@@ -347,37 +378,6 @@ export function ChatInterface({ seedMessage, scenario, onBack }: ChatInterfacePr
         </div>
       )}
 
-      {(scenario === "found" || scenario === "search") && (
-        <aside className="found-child-safety" aria-label="Immediate safety guidance">
-          {scenario === "search" ? (
-            <>
-              <p><strong>If the child may be in danger, call Karachi police at 15 now.</strong> For rescue, call 1122.</p>
-              <div className="found-child-call-actions" aria-label="Karachi help numbers">
-                <a href="tel:15" onClick={noteCallOpened}>Call police · 15</a>
-                <a href="tel:1122" onClick={noteCallOpened}>Call rescue · 1122</a>
-              </div>
-              <p>Wayfind does not contact authorities or search for a child when you record a report.</p>
-              {showCallReturn && <p role="status">Your draft is still open. Continue here when it is safe.</p>}
-            </>
-          ) : <>
-          <strong>In Karachi, call for help before finishing this report.</strong>
-          <p>If the child is in danger or seriously hurt, move to safety and call now.</p>
-          <div className="found-child-call-actions" aria-label="Karachi help numbers">
-            <a href="tel:15" onClick={noteCallOpened}>Call police · 15</a>
-            <a href="tel:1122" onClick={noteCallOpened}>Call rescue · 1122</a>
-            <a href="tel:1121" onClick={noteCallOpened}>Child-rights help · 1121</a>
-          </div>
-          <p>Outside Karachi? Call your local emergency service instead.</p>
-          <p>Stay with the child in a visible public place. Do not take them home or share their photo or location online.</p>
-          {showCallReturn ? (
-            <p role="status">When you return from the phone app, continue your report here. Your draft is still open. Wayfind cannot tell whether the call connected.</p>
-          ) : (
-            <p>Wayfind does not make calls or contact authorities. Your draft stays here while you open the phone app.</p>
-          )}
-          </>}
-        </aside>
-      )}
-
       <div className="agent-conversation">
         {messages.length > 0 ? (
           <MessageList
@@ -392,6 +392,7 @@ export function ChatInterface({ seedMessage, scenario, onBack }: ChatInterfacePr
             onStartAnother={handleNewReport}
             isProcessing={isProcessing}
             scenario={scenario}
+            safetyNotice={safetyNotice}
           />
         ) : (
           <div className="agent-empty-space" aria-hidden="true" />

@@ -14,18 +14,23 @@ The root layout imports Fontsource Public Sans and IBM Plex Mono CSS. Their
 font files ship through npm and are served locally, so Next.js builds do not
 fetch Google Fonts. `globals.css` retains the existing font token names.
 
-## Optional private image UI — 3 December 2026
+## Optional private image UI — 5 December 2026
 
 `NEXT_PUBLIC_ENABLE_PRIVATE_MEDIA_UPLOADS` defaults false. When enabled, the
-saved report card offers a face or finger photo input and explicit privacy
-acknowledgement. `uploadPrivateImage` sends raw bytes to the report-bound
-gateway route and shows success only after an encrypted storage receipt.
+saved report card offers one face, one left-hand, and one right-hand photo slot
+with explicit privacy acknowledgement. An in-page camera shows a framing guide
+for the selected slot, with a file picker fallback. `listPrivateImageSlots`
+restores filled states after refresh; `uploadPrivateImage` sends raw bytes and
+the exact receipt reference to the report-bound gateway route and shows success
+only after an encrypted storage receipt.
 No matching or verified fingerprint claim is made. The deployment flag stays
 off until private storage, deletion controls and end-to-end tests are ready.
 The gated privacy notice and image card state that photos are encrypted and
-private, face comparison is only a human-review signal, finger photos are not
-matched, and active image storage ends with case closure. Legacy upload copy
+private, the image-only flow does not compare faces or fingerprints, and active
+image storage ends with case closure. Legacy upload copy
 does not claim that a photo was analyzed or improved match accuracy.
+The Karachi safety notice is the first item in the scrollable message list for
+found and missing reports, so it cannot cover later chat messages.
 
 ## Report-only journeys — 2 December 2026
 

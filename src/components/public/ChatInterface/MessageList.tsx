@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import type { ConversationTurn } from "@/types/public";
 import { InlineFormCard } from "./InlineFormCard";
 import { InlineImageUploadCard } from "./InlineImageUploadCard";
@@ -9,6 +9,7 @@ import { InlineRecordedCaseCard } from "./InlineRecordedCaseCard";
 
 interface MessageListProps {
   scenario?: "found" | "search" | "register";
+  safetyNotice?: ReactNode;
   messages: ConversationTurn[];
   onFormSubmit?: (formData: Record<string, unknown>, turnId: string) => Promise<void>;
   onImageUpload?: (mediaId: string) => Promise<void>;
@@ -21,6 +22,7 @@ interface MessageListProps {
 
 export function MessageList({
   scenario,
+  safetyNotice,
   messages,
   onFormSubmit,
   onImageUpload,
@@ -36,11 +38,16 @@ export function MessageList({
   const latestAgentId = [...messages].reverse().find((message) => message.role === "agent")?.id;
 
   useEffect(() => {
-    listRef.current?.scrollTo({ top: listRef.current.scrollHeight, behavior: "smooth" });
+    if (messages.length <= 2) {
+      listRef.current?.scrollTo({ top: 0 });
+    } else {
+      listRef.current?.scrollTo({ top: listRef.current.scrollHeight, behavior: "smooth" });
+    }
   }, [messages]);
 
   return (
     <div ref={listRef} className="message-list" aria-live="polite">
+      {safetyNotice}
       {messages.map((message) => (
         <div
           key={message.id}

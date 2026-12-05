@@ -56,7 +56,7 @@ export function InlineRecordedCaseCard({ caseReference, submittedAt, onStartAnot
       </div>
       {onStartAnother && <p>Starting another {isRegistration ? "registration" : "report"} keeps this record saved.</p>}
       {copyFailed && <p role="alert">Copy unavailable. Select the reference above to copy it manually.</p>}
-      {privateMediaEnabled && <PrivateImageUpload />}
+      {privateMediaEnabled && <PrivateImageUpload caseReference={caseReference} />}
     </div>
   );
 }

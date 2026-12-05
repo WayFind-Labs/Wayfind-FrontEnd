@@ -1168,7 +1168,8 @@ button, input, select, textarea {
 }
 
 .found-child-safety {
-  margin: 1rem 0;
+  flex: none;
+  margin: 0 0 0.5rem;
   padding: 0.85rem 1rem;
   border-left: 3px solid var(--color-teal, #159a9c);
   background: color-mix(in srgb, var(--color-teal, #159a9c) 10%, transparent);
@@ -1182,13 +1183,33 @@ button, input, select, textarea {
 .found-child-call-actions a { display: inline-flex; align-items: center; min-height: 44px; padding: 0.5rem 0.75rem; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--surface); color: var(--teal); text-decoration: none; }
 .found-child-call-actions a:hover, .found-child-call-actions a:focus-visible { border-color: var(--teal); background: var(--teal-tint); text-decoration: underline; }
 .inline-recorded-case-card { margin-top: 0.75rem; }
-.private-image-upload { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border); }
-.private-image-upload h3 { margin: 0 0 0.5rem; font-size: 1rem; }
-.private-image-upload form { display: grid; gap: 0.5rem; margin-top: 0.75rem; }
-.private-image-upload select, .private-image-upload input[type="file"] { width: 100%; max-width: 26rem; padding: 0.6rem; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--surface); color: inherit; }
-.private-image-upload .private-image-acknowledgement { display: flex; gap: 0.6rem; align-items: flex-start; max-width: 36rem; }
-.private-image-upload .private-image-acknowledgement input { margin-top: 0.25rem; }
+.private-image-upload { margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid var(--border); }
+.private-image-upload h3 { margin: 0 0 0.5rem; font-size: 1.05rem; }
+.private-image-upload > p { margin: 0.4rem 0; max-width: 38rem; }
+.private-image-upload form { display: grid; gap: 0.75rem; margin-top: 1rem; }
+.private-image-slots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; margin-top: 1rem; }
+.private-image-slot { min-height: 68px; display: grid; gap: 0.15rem; text-align: left; padding: 0.6rem 0.7rem; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--surface); color: var(--ink); cursor: pointer; }
+.private-image-slot.selected { border-color: var(--teal); background: var(--teal-tint); box-shadow: inset 0 0 0 1px var(--teal); }
+.private-image-slot span { color: var(--muted); font-size: 0.82rem; }
+.private-image-guide { padding: 0.65rem 0.8rem; border-left: 3px solid var(--teal); background: var(--teal-tint); }
+.private-image-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.private-image-acknowledgement { display: flex; gap: 0.6rem; align-items: flex-start; max-width: 36rem; }
+.private-image-acknowledgement input { margin-top: 0.25rem; }
 .private-image-upload button { justify-self: start; }
+.private-camera { display: grid; gap: 0.65rem; max-width: 32rem; padding: 0.8rem; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); }
+.private-camera-heading { font-weight: 700; }
+.private-camera-view { position: relative; overflow: hidden; aspect-ratio: 4 / 3; border-radius: var(--radius-sm); background: var(--ink); }
+.private-camera-view video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.private-camera-guide { position: absolute; inset: 12% 23%; border: 3px solid #fff; box-shadow: 0 0 0 999px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(0, 0, 0, 0.4); pointer-events: none; }
+.private-camera-guide.face { border-radius: 48% 48% 44% 44%; }
+.private-camera-guide.hand { inset: 8% 21%; border-radius: 30% 30% 18% 18%; }
+.private-image-preview { display: grid; justify-items: start; gap: 0.5rem; }
+.private-image-preview img { display: block; max-width: min(100%, 24rem); max-height: 19rem; border: 1px solid var(--border); border-radius: var(--radius-sm); object-fit: contain; }
+@media (max-width: 480px) {
+  .private-image-slots { grid-template-columns: 1fr; }
+  .private-image-slot { min-height: 52px; grid-template-columns: 1fr auto; align-items: center; }
+  .private-camera { padding: 0.55rem; }
+}
 .agent-back-btn {
   display: inline-flex;
   align-items: center;

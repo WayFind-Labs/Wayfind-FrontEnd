@@ -16,14 +16,17 @@ the build has no Google Fonts download step.
 
 The report receipt can display `PrivateImageUpload` behind
 `NEXT_PUBLIC_ENABLE_PRIVATE_MEDIA_UPLOADS=true`. The upload is optional,
-requires explicit acknowledgement, and sends raw JPEG/PNG/WebP bytes through
-the existing session to encrypted private storage. The current deployment
-does not enable the flag; no biometric match or fingerprint verification is
-claimed.
-The optional privacy notice uses short paragraphs for image storage, face
-comparison, finger evidence and active deletion. The legacy photo card avoids
+requires explicit acknowledgement, and offers face, left-hand, and right-hand
+photo slots with a camera framing guide and file picker fallback. The client
+reloads stored slot names through the existing session and sends raw JPEG/PNG/WebP
+bytes with the exact report reference to encrypted private storage. The current
+deployment does not enable the flag; no biometric match or fingerprint
+verification is claimed. The optional privacy notice uses short paragraphs for
+image storage, photo evidence and active deletion. The legacy photo card avoids
 unverified analysis or accuracy claims. Conversation recording remains outside
 the prototype regardless of the photo feature flag.
+The found/missing Karachi safety notice scrolls inside `MessageList`; the
+message composer remains outside that scroll area.
 
 ## Report-only journey UI, gated
 

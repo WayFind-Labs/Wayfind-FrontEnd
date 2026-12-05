@@ -202,15 +202,36 @@ export async function uploadImage(file: File): Promise<{ mediaId: string }> {
   return { mediaId: data.media_id };
 }
 
+export type PrivateImageKind = "face" | "left_hand" | "right_hand";
+
+/** Read only the filled slots for this report; no image bytes leave private storage. */
+export async function listPrivateImageSlots(caseReference: string): Promise<PrivateImageKind[]> {
+  const session = getCachedSession();
+  if (!session) throw new Error("Your report session has expired. Keep your reference and contact Wayfind for help.");
+  const response = await fetch(
+    `${getBackendBaseUrl()}/api/sessions/${session.sessionId}/private/images?case_reference=${encodeURIComponent(caseReference)}`,
+    { headers: { Authorization: `Bearer ${session.token}` }, cache: "no-store" }
+  );
+  if (!response.ok) {
+    if ([401, 403, 410].includes(response.status)) {
+      clearSession();
+      throw new Error("Your report session has expired. Keep your reference and contact Wayfind for help.");
+    }
+    throw new Error("Could not check which photos are already stored. Try again.");
+  }
+  const data = (await response.json()) as { stored: PrivateImageKind[] };
+  return data.stored;
+}
+
 /** Store a confirmed report's optional image through the private encrypted path. */
-export async function uploadPrivateImage(file: File, imageKind: "face" | "finger"): Promise<{ assetId: string }> {
+export async function uploadPrivateImage(file: File, imageKind: PrivateImageKind, caseReference: string): Promise<{ assetId: string }> {
   const session = getCachedSession();
   if (!session) throw new Error("Your report session has expired. Keep your reference and contact Wayfind for help.");
   if (!["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 10 * 1024 * 1024) {
     throw new Error("Choose a JPEG, PNG, or WebP image smaller than 10 MB.");
   }
   const response = await fetch(
-    `${getBackendBaseUrl()}/api/sessions/${session.sessionId}/private/images?image_kind=${imageKind}`,
+    `${getBackendBaseUrl()}/api/sessions/${session.sessionId}/private/images?image_kind=${imageKind}&case_reference=${encodeURIComponent(caseReference)}`,
     {
       method: "POST",
       headers: {
@@ -226,7 +247,9 @@ export async function uploadPrivateImage(file: File, imageKind: "face" | "finger
       clearSession();
       throw new Error("Your report session has expired. Keep your reference and contact Wayfind for help.");
     }
-    throw new Error(response.status === 503
+    throw new Error(response.status === 409
+      ? "That photo is already stored with this report. Refresh the photo list."
+      : response.status === 503
       ? "Private image storage is temporarily unavailable. Your report is still saved."
       : "The image could not be stored. Check the file and try again.");
   }

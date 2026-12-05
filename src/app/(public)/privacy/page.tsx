@@ -11,7 +11,7 @@ export default function PrivacyPage() {
       <div className="info-page-header">
         <p className="t-label">Your information</p>
         <h1 id="privacy-title" className="t-page">Privacy notice</h1>
-        <p className="t-small">Updated December 4, 2026</p>
+        <p className="t-small">Updated December 5, 2026</p>
       </div>
       <div className="legal-copy">
         <h2>What is processed</h2>
@@ -23,8 +23,8 @@ export default function PrivacyPage() {
         {reportOnlyEnabled && <p>Missing-child reports and advance registrations have no automatic expiry in this prototype. Contact us to ask for a record to be reviewed or removed. A registration does not verify guardianship or activate a search.</p>}
         {privateMediaEnabled ? (
           <>
-            <p>You may add a face or finger photo after recording a report. Wayfind removes source metadata, encrypts the image, and stores it privately with the report. The administrator may review it.</p>
-            <p>A face photo may produce a comparison signal for human review. This does not verify identity. A finger photo is private evidence; Wayfind does not match fingerprints.</p>
+            <p>You may add up to three photos after recording a report: one face, one left hand, and one right hand. Wayfind removes source metadata, encrypts each image, and stores it privately with the report. The administrator may review them.</p>
+            <p>These photos are case evidence. This upload flow does not compare faces or fingerprints or verify identity.</p>
             <p>Wayfind removes images from active storage when the case closes or the registration is withdrawn. Contact us with the report reference to request earlier deletion.</p>
           </>
         ) : (
