@@ -31,6 +31,8 @@ image storage ends with case closure. Legacy upload copy
 does not claim that a photo was analyzed or improved match accuracy.
 The Karachi safety notice is the first item in the scrollable message list for
 found and missing reports, so it cannot cover later chat messages.
+The frontend Dockerfile accepts `NEXT_PUBLIC_ENABLE_PRIVATE_MEDIA_UPLOADS` as
+a build argument, defaulting to `false` in public deployment.
 
 ## Report-only journeys — 2 December 2026
 

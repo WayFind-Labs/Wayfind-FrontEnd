@@ -27,6 +27,8 @@ unverified analysis or accuracy claims. Conversation recording remains outside
 the prototype regardless of the photo feature flag.
 The found/missing Karachi safety notice scrolls inside `MessageList`; the
 message composer remains outside that scroll area.
+The Docker image keeps private-media UI off unless the build receives
+`NEXT_PUBLIC_ENABLE_PRIVATE_MEDIA_UPLOADS=true`.
 
 ## Report-only journey UI, gated
 

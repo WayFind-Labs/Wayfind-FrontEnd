@@ -37,6 +37,9 @@ in `WayFindMCPClient/render.yaml`. Render injects the gateway's private
 service's `/api/*` path; Next.js rewrites them to the private gateway. Local
 development still uses `NEXT_PUBLIC_BACKEND_URL` when the flag is unset. Set
 no Neon, Layerbase, or Groq secrets on the frontend.
+The Docker build accepts `NEXT_PUBLIC_ENABLE_PRIVATE_MEDIA_UPLOADS` (default
+`false`). It must match the gateway feature flag, which requires private object
+storage and encryption secrets before public deployment.
 
 A Progressive Web App (PWA) built for humanitarian organizations, shelters, case workers, and partner NGOs. Designed as a real, daily-use application for tracking children in care, managing cases, and cross-checking reports.
 
