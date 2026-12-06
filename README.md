@@ -1,5 +1,8 @@
 # Wayfind — Shelter & Case-Records PWA
 
+The public `GET /health` route returns HTTP 200 with plain-text `ok` for
+single-container and frontend liveness checks.
+
 ## Report-only journeys
 
 The missing-child and advance-registration cards are controlled at build time

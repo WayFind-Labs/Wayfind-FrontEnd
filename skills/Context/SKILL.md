@@ -8,6 +8,9 @@ description: >
 
 # Shelter / Wayfind Client Context
 
+The public Next.js `GET /health` route returns HTTP 200 with plain-text `ok`.
+It is the single-container Render liveness path and does not probe dependencies.
+
 ## Bundled fonts — 5 December 2026
 
 The root layout imports Fontsource Public Sans and IBM Plex Mono CSS. Their

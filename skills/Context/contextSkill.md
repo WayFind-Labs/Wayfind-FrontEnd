@@ -6,6 +6,9 @@ description: >
 
 # Wayfind Client Context — Detailed Reference
 
+The public Next.js `GET /health` route returns HTTP 200 with plain-text `ok`
+for the single-container Render liveness check. Backend readiness is separate.
+
 ## Bundled fonts
 
 The root layout imports Fontsource Public Sans Variable and the 400/500 Latin
